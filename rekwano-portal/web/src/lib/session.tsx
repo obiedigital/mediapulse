@@ -1,6 +1,6 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { api, getToken } from "./api";
+import { api, getToken } from "@/lib/api";
 
 export type Me = {
   user: { id: string; name: string; role: string; role_label: string; scope_city: string | null };

@@ -7,7 +7,11 @@ import { TIER, tierOf } from "@/lib/format";
 
 export type MapAgent = { id: string; name: string; area: string; city: string; lat: number; lng: number; p: number };
 
-const STYLE: StyleSpecification | string = process.env.NEXT_PUBLIC_MAP_STYLE_URL || {
+// NEXT_PUBLIC_MAP_TILES=off draws agents on a plain background (used by the static preview,
+// whose host blocks third-party tiles).
+const NO_TILES = process.env.NEXT_PUBLIC_MAP_TILES === "off";
+const BG_ONLY: StyleSpecification = { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": "#12364D" } }] };
+const STYLE: StyleSpecification | string = NO_TILES ? BG_ONLY : process.env.NEXT_PUBLIC_MAP_STYLE_URL || {
   version: 8,
   sources: {
     osm: {
@@ -62,6 +66,18 @@ export default function AgentMap({ agents, city, amount, horizon, height = 420 }
     const m = new maplibregl.Map({ container: el.current, style: STYLE as any, center: [c[0], c[1]], zoom: c[2], attributionControl: { compact: true } });
     map.current = m;
     m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+    if (NO_TILES) {
+      // No basemap: label the two cities so the dots have context.
+      for (const [name, lng, lat] of [["Gaborone", 25.9089, -24.6282], ["Francistown", 27.5079, -21.1661]] as const) {
+        const lab = document.createElement("div");
+        lab.textContent = name;
+        lab.style.cssText = "font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#7FA3BA;pointer-events:none";
+        new maplibregl.Marker({ element: lab, anchor: "left", offset: [22, 0] }).setLngLat([lng, lat]).addTo(m);
+        const show = () => { lab.style.display = m.getZoom() < 9 ? "" : "none"; };
+        m.on("zoom", show);
+        show();
+      }
+    }
     m.on("load", () => {
       m.addSource("agents", { type: "geojson", data: geojson(agents) });
       m.addLayer({

@@ -31,10 +31,12 @@ function SavedViews() {
   const [views, setViews] = useState<{ id: number; name: string; path: string; filters: Filters }[]>([]);
   const load = () => api("/views").then(setViews).catch(() => {});
   useEffect(() => { if (open) load(); }, [open]);
-  const save = async () => {
-    const name = window.prompt("Name this view", `${filters.city === "all" ? "All cities" : filters.city} · P${filters.amount} · ${filters.range}`);
-    if (!name) return;
-    await api("/views", { method: "POST", body: JSON.stringify({ name, path, filters }) });
+  const [name, setName] = useState("");
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const n = name.trim() || `${filters.city === "all" ? "All cities" : filters.city} · P${filters.amount} · ${filters.range}`;
+    await api("/views", { method: "POST", body: JSON.stringify({ name: n, path, filters }) });
+    setName("");
     load();
   };
   return (
@@ -42,7 +44,11 @@ function SavedViews() {
       <Button variant="outline" size="sm" onClick={() => setOpen((o) => !o)} aria-expanded={open}><Bookmark size={14} />Views</Button>
       {open && (
         <div className="absolute right-0 z-40 mt-1 w-72 rounded-lg border border-line bg-navy-2 p-2 shadow-xl">
-          <Button size="sm" className="w-full" onClick={save}>Save current filters and page</Button>
+          <form onSubmit={save} className="flex gap-1.5">
+            <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} placeholder="Name this view" aria-label="View name"
+              className="h-8 min-w-0 flex-1 rounded-lg border border-line bg-navy px-2 text-sm placeholder:text-mute focus:border-sky focus:outline-none" />
+            <Button size="sm" type="submit">Save</Button>
+          </form>
           <div className="mt-2 max-h-64 overflow-auto">
             {!views.length && <p className="p-2 text-xs text-mute">No saved views yet.</p>}
             {views.map((v) => (

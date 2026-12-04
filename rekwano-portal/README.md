@@ -67,6 +67,23 @@ cd web && npm install && npm run build && npm start
 `python -m rekwano.seed --as-of 2026-11-27T10:00` sets the demo clock, for example to land in the
 month-end payday window. Seeding takes about 20 seconds.
 
+### Static preview
+
+`web/demo` builds the same pages and components as a static site with no API, for sharing a
+look at the demo. It answers from a snapshot of the seeded demo API; alert changes and saved views
+last for the visit, the sandbox runs in the browser (a TypeScript port of the same scoring), and
+uploads, retraining, admin changes and CSV exports need the full portal.
+
+```bash
+cd api && . .venv/bin/activate && python ../web/demo/export_data.py
+```
+
+```bash
+cd web && npx vite build --config demo/vite.config.ts
+```
+
+The output is in `web/demo/dist`.
+
 ### Tests
 
 ```bash
