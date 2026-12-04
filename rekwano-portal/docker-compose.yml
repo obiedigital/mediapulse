@@ -1,0 +1,57 @@
+# reKwano Intelligence Portal: local stack.
+#   docker compose up --build
+#   docker compose run --rm seed        # first run: generate the demo tenant (DEMO DATA)
+# Portal: http://localhost:3000   API docs: http://localhost:8000/docs
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: rekwano
+      POSTGRES_USER: rekwano
+      POSTGRES_PASSWORD: rekwano-dev-only
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rekwano"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build: ./api
+    environment: &api_env
+      DATABASE_URL: postgresql+psycopg://rekwano:rekwano-dev-only@db:5432/rekwano
+      REDIS_URL: redis://redis:6379/0
+      MODEL_DIR: /models
+      DEMO_AUTH: "true"                 # set false and configure OIDC_ISSUER for SSO
+      JWT_SECRET: change-me-in-production-please-32chars
+      CORS_ORIGINS: http://localhost:3000
+      FLAG_MAXIT_EMBED: "true"
+      # OIDC_ISSUER: https://login.example.com/realms/rekwano
+      # OIDC_AUDIENCE: rekwano-portal
+    volumes: [models:/models]
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  seed:
+    build: ./api
+    command: ["python", "-m", "rekwano.seed"]
+    environment: *api_env
+    volumes: [models:/models]
+    depends_on:
+      db: { condition: service_healthy }
+    profiles: [tools]
+
+  web:
+    build:
+      context: ./web
+      args: { API_URL: "http://api:8000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  models:
