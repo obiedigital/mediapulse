@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { BASES, BRANDS, type Basis, type Brand } from '../data/types';
 
-export const PAGES = ['summary', 'market', 'competitors', 'trends', 'quality', 'managers', 'scorecard', 'learn'] as const;
+export const PAGES = ['summary', 'history', 'market', 'competitors', 'orange', 'trends', 'quality', 'managers', 'scorecard', 'learn'] as const;
 export type Page = (typeof PAGES)[number];
 
 export interface UrlState {
@@ -11,6 +11,10 @@ export interface UrlState {
   brand: Brand | 'all';
   basis: Basis;
   tab: string | null;
+  /** Treat June 2026 value-add as paid (default true). */
+  valueAdd: boolean;
+  /** Exclude corporate notices (default false). */
+  exclCorp: boolean;
 }
 
 function subscribe(cb: () => void) {
@@ -33,6 +37,8 @@ export function parseHash(hash: string): UrlState {
     brand: brand && (BRANDS as readonly string[]).includes(brand) ? (brand as Brand) : 'all',
     basis: basis && (BASES as readonly string[]).includes(basis) ? (basis as Basis) : 'adjusted',
     tab: q.get('tab'),
+    valueAdd: q.get('va') !== '0',
+    exclCorp: q.get('corp') === 'excl',
   };
 }
 
@@ -43,6 +49,8 @@ export function buildHash(s: UrlState): string {
   if (s.brand !== 'all') q.set('brand', s.brand);
   if (s.basis !== 'adjusted') q.set('basis', s.basis);
   if (s.tab) q.set('tab', s.tab);
+  if (!s.valueAdd) q.set('va', '0');
+  if (s.exclCorp) q.set('corp', 'excl');
   const qs = q.toString();
   return `#/${s.page}${qs ? `?${qs}` : ''}`;
 }

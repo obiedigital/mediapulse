@@ -9,10 +9,14 @@ import { DataQuality } from './pages/DataQuality';
 import { Managers } from './pages/Managers';
 import { Scorecard } from './pages/Scorecard';
 import { Learn } from './pages/Learn';
+import { History } from './pages/History';
+import { OrangePortfolio } from './pages/OrangePortfolio';
 import { NAV } from './components/Layout';
 
 const PAGES = {
   summary: ExecutiveSummary,
+  history: History,
+  orange: OrangePortfolio,
   market: MarketShare,
   competitors: Competitors,
   trends: Trends,

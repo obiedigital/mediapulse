@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { useData } from '../state/DataContext';
 import { change, isOYM, productTotal } from '../data/insights';
-import { isMaterial } from '../data/bases';
+import { isMaterial, marketTotal, shareOf, totalsByBasis } from '../data/bases';
 import { BASES, BASIS_LABEL, type Basis, type Brand } from '../data/types';
-import { fmtMonth, fmtP, fmtPctSigned } from '../lib/format';
+import { fmtMonth, fmtP, fmtPct, fmtPctSigned } from '../lib/format';
 import { AssumptionTag, ConfidenceBadge, PageHeader, SourceNote, type Confidence } from '../components/ui';
 import { hrefFor } from '../state/url';
 
@@ -35,7 +35,7 @@ function ChangeTable({ who, from, to }: { who: Brand | 'market'; from: string; t
         </tbody>
       </table>
       <p className="mt-2 text-xs text-neutral-700">
-        Materiality test (both sources above 25%, same direction): <strong>{material ? 'passes' : 'does not pass'}</strong>
+        Materiality test (both sources above 25%, same direction): <strong>{c.tables.pct === null || c.charts.pct === null ? 'cannot be tested (a chart figure is missing or invalid)' : material ? 'passes' : 'does not pass'}</strong>
       </p>
     </div>
   );
@@ -72,6 +72,30 @@ export function Trends() {
   const kycSepN = rows.filter((r) => r.month === '2026-09' && r.product_clean === 'KYC Update').length;
   const kycAug = t('Mascom', ['2026-08'], (p) => p.product_clean === 'KYC Update');
   const octGap = (chartTotals['2026-10']?.Mascom ?? 0) - (change(rows, 'tables', chartTotals, 'Mascom', '2026-09', '2026-10').to ?? 0);
+  const { reported } = useData();
+  const adj = totalsByBasis(rows, 'adjusted', chartTotals, undefined, reported);
+  const sh = (m: string, b: Brand) => shareOf(adj[m], b) ?? 0;
+  const before = ['2025-10', '2025-11', '2025-12', '2026-01', '2026-04', '2026-05'].map((m) => sh(m, 'Orange'));
+  const oMin = Math.min(...before), oMax = Math.max(...before), oJun = sh('2026-06', 'Orange');
+  const inc = rows.filter((r) => r.include);
+  const sumOf = (f: (r: (typeof inc)[number]) => boolean) => inc.filter(f).reduce((s2, r) => s2 + r.cost, 0);
+  const btcJan = adj['2026-01']?.BTC ?? 0;
+  const btcJanN = inc.filter((r) => r.month === '2026-01' && r.brand_adjusted === 'BTC').length;
+  const btcJanShare = sh('2026-01', 'BTC');
+  const btcMay = adj['2026-05']?.BTC ?? 0;
+  const btcMayB2B = sumOf((r) => r.month === '2026-05' && r.brand_adjusted === 'BTC' && r.product_group === 'Enterprise / B2B');
+  const bds = sumOf((r) => r.month === '2026-05' && r.product_clean === 'Business Digital Solution');
+  const orMay = adj['2026-05']?.Orange ?? 0;
+  const orM = (f: (n: string) => boolean) => sumOf((r) => r.month === '2026-05' && r.brand_adjusted === 'Orange' && f(r.product_clean));
+  const faCup = orM((n) => n === 'FA Cup'), phikwe = orM((n) => n === 'Phikwe Marathon'), omLimit = orM((n) => n === 'OM Limit Increase');
+  const decMkt = marketTotal(adj['2025-12']) ?? 0;
+  const decWeeks = new Set(rows.filter((r) => r.month === '2025-12').map((r) => r.week)).size;
+  const mw = new Set(inc.filter((r) => r.brand_adjusted === 'Mascom').map((r) => `${r.month}|${r.week}`));
+  const mascomWeeks = mw.size;
+  const cov = (pub: string) => {
+    const n = [...mw].filter((k) => inc.some((r) => r.brand_adjusted === 'Mascom' && `${r.month}|${r.week}` === k && r.publication === pub)).length;
+    return `${n}`;
+  };
   const qualityLink = <a className="underline decoration-orange decoration-2 underline-offset-2" href={hrefFor(url, { page: 'quality' })}>Data quality</a>;
 
   return (
@@ -79,7 +103,7 @@ export function Trends() {
       <PageHeader
         eyebrow="Trends and causes"
         title="What moved, why we think it moved, and how sure we are"
-        intro={<p>Each card shows the change on all three bases so you can see whether the sources agree. A move counts as material when it exceeds 25% and both report sources agree. These cards use the fixed July to October data and ignore the month filter.</p>}
+        intro={<p>Each card shows the change on all three bases so you can see whether the sources agree. A move counts as material when it exceeds 25% and both report sources agree. These cards use the full October 2025 to October 2026 data and ignore the month filter; they follow the treatment toggles.</p>}
       />
       <div className="grid gap-6 lg:grid-cols-2">
         <TrendCard
@@ -119,11 +143,13 @@ export function Trends() {
         </TrendCard>
 
         <TrendCard
-          title="Orange stayed flat at zero"
-          badges={[{ level: 'Cannot judge' }]}
-          evidence={<>No Orange brand or product placements in four months. The only Orange row is a September vacancy advert ({fmtP(9210)}), which the report&rsquo;s own rule excludes.</>}
-          cause="Unknown. The data cannot separate a deliberate choice, a budget shift to other channels and a monitoring gap. Confirm against Orange's own media plan before drawing any conclusion."
-        />
+          title="Orange left print in July 2026"
+          badges={[{ label: 'Pattern', level: 'High' }, { label: 'Reason', level: 'Cannot judge' }]}
+          evidence={<>Orange held {fmtPct(oMin, 0)} to {fmtPct(oMax, 0)} of print spend from October 2025 to May 2026 and {fmtPct(oJun, 0)} in June. From July to October it has no brand or product placements; the only row is a September vacancy advert ({fmtP(9210)}), excluded by the report&rsquo;s own rule.</>}
+          cause="Unknown. The data cannot separate a deliberate choice, a budget shift to other channels and a monitoring gap. Ask Marketing and the media agency before drawing any conclusion."
+        >
+          <ChangeTable who="Orange" from="2026-06" to="2026-07" />
+        </TrendCard>
 
         <TrendCard
           title="October market size depends on which figure you read"
@@ -133,9 +159,52 @@ export function Trends() {
         >
           <ChangeTable who="market" from="2026-09" to="2026-10" />
         </TrendCard>
+
+        <TrendCard
+          title="BTC went quiet in January 2026"
+          badges={[{ level: 'High' }]}
+          evidence={<>BTC spent {fmtP(btcJan)} in January across {btcJanN} placements, a {fmtPct(btcJanShare, 0)} share. All three bases agree.</>}
+          cause="A pause after the festive period; BTC returned at a lower level in April before its May push."
+        >
+          <ChangeTable who="BTC" from="2025-12" to="2026-01" />
+        </TrendCard>
+
+        <TrendCard
+          title="BTC pushed business services in May 2026"
+          badges={[{ label: 'Drivers', level: 'High' }, { label: 'Why', level: 'Medium' }]}
+          evidence={<>BTC&rsquo;s adjusted May total was {fmtP(btcMay)}, of which {fmtP(btcMayB2B)} was Enterprise / B2B: &ldquo;Business Digital Solution&rdquo; ({fmtP(bds)}), &ldquo;BTC Business&rdquo;, &ldquo;BTC Drives Growth&rdquo; and BTC Starlink. May&rsquo;s headline charts are copies of April, so only the tables can be used.</>}
+          cause="A planned business campaign; the creative names make the drivers clear. Why BTC chose May is not in the data."
+        >
+          <ChangeTable who="BTC" from="2026-04" to="2026-05" />
+        </TrendCard>
+
+        <TrendCard
+          title="Orange peaked in May 2026"
+          badges={[{ level: 'High' }]}
+          evidence={<>Orange spent {fmtP(orMay)} in May, its highest month: FA Cup ({fmtP(faCup)}), the Phikwe Marathon ({fmtP(phikwe)}), the Orange Money limit increase ({fmtP(omLimit)}) and Orange 5G.</>}
+          cause="Sponsorship season (FA Cup and the marathon) on top of a mobile money offer. Two months later Orange had left print."
+        >
+          <ChangeTable who="Orange" from="2026-04" to="2026-05" />
+        </TrendCard>
+
+        <TrendCard
+          title="The market dipped in December 2025"
+          badges={[{ level: 'Medium' }]}
+          evidence={<>The market fell to {fmtP(decMkt)} in December on the Adjusted basis. The December report covers only {decWeeks} weeks, against four or five in other months.</>}
+          cause="The holiday period and a shorter report. Medium confidence: part of the dip is fewer weeks reported rather than less advertising."
+        >
+          <ChangeTable who="market" from="2025-11" to="2025-12" />
+        </TrendCard>
+
+        <TrendCard
+          title="Mascom keeps a steady weekly rhythm"
+          badges={[{ level: 'High' }]}
+          evidence={<>Across all eleven reported months Mascom appeared in Mmegi in {cov('Mmegi')}, The Voice in {cov('The Voice')} and Sunday Standard in {cov('Sunday Standard')} of the {mascomWeeks} weeks it advertised.</>}
+          cause="A standing weekly booking in the three titles, with campaigns rotated through the same slots. It makes Mascom's presence predictable and hard to displace."
+        />
       </div>
       <AssumptionTag>Likely causes are analyst interpretations of creative names and timing. None is confirmed by the advertisers.</AssumptionTag>
-      <SourceNote basis="Tables, Charts and Adjusted bases" months={['2026-07', '2026-10']} />
+      <SourceNote basis="Tables, Charts and Adjusted bases" months={['2025-10', '2026-10']} />
     </>
   );
 }

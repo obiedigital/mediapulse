@@ -1,4 +1,4 @@
-import { BRANDS, type Basis, type Brand, type BrandValues, type ChartTotals, type MonthlyTotals, type Placement } from './types';
+import { BRANDS, type Basis, type Brand, type BrandValues, type ChartTotals, type MonthStatus, type MonthlyTotals, type Placement, type RowOptions } from './types';
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
@@ -8,9 +8,42 @@ export function isBrand(b: string): b is Brand {
   return (BRANDS as readonly string[]).includes(b);
 }
 
-/** Every month present in the rows or in the chart totals, sorted. */
+/** Apply the global toggles and the user's group overrides to the raw rows. */
+export function prepareRows(rows: Placement[], opts: RowOptions): Placement[] {
+  return rows
+    .filter((r) => (opts.valueAddPaid || r.flag !== 'value_add_ambiguous') && (opts.includeCorporate || !r.is_corporate))
+    .map((r) => {
+      const g = opts.groupOverrides[r.product_clean];
+      return g && g !== r.product_group ? { ...r, product_group: g } : r;
+    });
+}
+
+function nextMonth(m: string): string {
+  const [y, mo] = m.split('-').map(Number);
+  return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`;
+}
+
+/** Months that have a report: any placement row or any chart entry. */
+export function reportedMonths(rows: Placement[], chartTotals: ChartTotals): Set<string> {
+  return new Set([...rows.map((r) => r.month), ...Object.keys(chartTotals)]);
+}
+
+/** Every calendar month from the first to the last reported month, gaps included. */
 export function allMonths(rows: Placement[], chartTotals: ChartTotals): string[] {
-  return [...new Set([...rows.map((r) => r.month), ...Object.keys(chartTotals)])].sort();
+  const rep = [...reportedMonths(rows, chartTotals)].filter((m) => /^\d{4}-\d{2}$/.test(m)).sort();
+  if (!rep.length) return [];
+  const out: string[] = [];
+  for (let m = rep[0]; m <= rep[rep.length - 1]; m = nextMonth(m)) out.push(m);
+  return out;
+}
+
+export function monthStatus(m: string, basis: Basis, reported: Set<string>, chartTotals: ChartTotals): MonthStatus {
+  if (!reported.has(m)) return 'gap';
+  if (basis === 'charts') {
+    const c = chartTotals[m];
+    if (c && BRANDS.some((b) => c[b] === null)) return 'invalid';
+  }
+  return 'reported';
 }
 
 /**
@@ -27,17 +60,26 @@ export function emptyBrandValues(v: number | null = 0): BrandValues {
   return { Orange: v, Mascom: v, BTC: v };
 }
 
-export function totalsByBasis(rows: Placement[], basis: Basis, chartTotals: ChartTotals, months?: string[]): MonthlyTotals {
+/**
+ * Totals per month and brand. Months with no report are null on every basis.
+ * Charts: null where no chart figure exists or the chart is invalid.
+ * `reported` lets callers keep gap detection based on the full dataset when
+ * toggles have removed rows.
+ */
+export function totalsByBasis(rows: Placement[], basis: Basis, chartTotals: ChartTotals, months?: string[], reported?: Set<string>): MonthlyTotals {
+  const rep = reported ?? reportedMonths(rows, chartTotals);
   const ms = months ?? allMonths(rows, chartTotals);
   const out: MonthlyTotals = {};
+  const br = basis === 'charts' ? [] : basisRows(rows, basis);
   for (const m of ms) {
+    if (!rep.has(m)) { out[m] = emptyBrandValues(null); continue; }
     if (basis === 'charts') {
       const c = chartTotals[m];
       out[m] = c ? { Orange: c.Orange, Mascom: c.Mascom, BTC: c.BTC } : emptyBrandValues(null);
       continue;
     }
     const v = emptyBrandValues(0);
-    for (const r of basisRows(rows, basis)) {
+    for (const r of br) {
       if (r.month !== m || !isBrand(r.brand)) continue;
       v[r.brand] = round2((v[r.brand] ?? 0) + r.cost);
     }
@@ -48,7 +90,7 @@ export function totalsByBasis(rows: Placement[], basis: Basis, chartTotals: Char
 
 export function marketTotal(v: BrandValues, brands: readonly Brand[] = BRANDS): number | null {
   const vals = brands.map((b) => v[b]);
-  if (vals.every((x) => x === null)) return null;
+  if (vals.some((x) => x === null)) return null;
   return round2(vals.reduce<number>((s, x) => s + (x ?? 0), 0));
 }
 
@@ -59,7 +101,7 @@ export function shareOf(v: BrandValues, brand: Brand): number | null {
   return x / t;
 }
 
-/** Percentage change as a fraction. Null when the base is missing or zero. */
+/** Percentage change as a fraction. Null when either value is missing or the base is zero. */
 export function pctChange(prev: number | null | undefined, cur: number | null | undefined): number | null {
   if (prev === null || prev === undefined || cur === null || cur === undefined || prev === 0) return null;
   return (cur - prev) / prev;
@@ -87,11 +129,13 @@ export interface ReconRow {
   adjustedVsTablesPct: number | null;
 }
 
+/** Reconciliation for reported months only. */
 export function reconciliation(rows: Placement[], chartTotals: ChartTotals, months?: string[]): ReconRow[] {
-  const ms = months ?? allMonths(rows, chartTotals);
-  const t = totalsByBasis(rows, 'tables', chartTotals, ms);
-  const c = totalsByBasis(rows, 'charts', chartTotals, ms);
-  const a = totalsByBasis(rows, 'adjusted', chartTotals, ms);
+  const rep = reportedMonths(rows, chartTotals);
+  const ms = (months ?? allMonths(rows, chartTotals)).filter((m) => rep.has(m));
+  const t = totalsByBasis(rows, 'tables', chartTotals, ms, rep);
+  const c = totalsByBasis(rows, 'charts', chartTotals, ms, rep);
+  const a = totalsByBasis(rows, 'adjusted', chartTotals, ms, rep);
   const out: ReconRow[] = [];
   for (const m of ms)
     for (const b of BRANDS) {
@@ -99,11 +143,7 @@ export function reconciliation(rows: Placement[], chartTotals: ChartTotals, mont
       const cv = c[m][b];
       const av = a[m][b] ?? 0;
       out.push({
-        month: m,
-        brand: b,
-        tables: tv,
-        charts: cv,
-        adjusted: av,
+        month: m, brand: b, tables: tv, charts: cv, adjusted: av,
         chartsVsTables: cv === null ? null : round2(cv - tv),
         chartsVsTablesPct: cv === null ? null : pctChange(tv, cv),
         adjustedVsTables: round2(av - tv),
@@ -113,7 +153,6 @@ export function reconciliation(rows: Placement[], chartTotals: ChartTotals, mont
   return out;
 }
 
-/** Spend range across the two report sources (tables and charts) for a month. */
 export function sourceRange(tables: number | null, charts: number | null): [number, number] | null {
   const vals = [tables, charts].filter((x): x is number => x !== null);
   if (!vals.length) return null;
@@ -125,4 +164,10 @@ export const MATERIALITY = 0.25;
 export function isMaterial(tablesChange: number | null, chartsChange: number | null): boolean {
   if (tablesChange === null || chartsChange === null) return false;
   return Math.abs(tablesChange) > MATERIALITY && Math.abs(chartsChange) > MATERIALITY && Math.sign(tablesChange) === Math.sign(chartsChange);
+}
+
+/** The calendar month before m, if it is in the list and reported. */
+export function previousMonth(m: string, months: string[]): string | null {
+  const i = months.indexOf(m);
+  return i > 0 ? months[i - 1] : null;
 }

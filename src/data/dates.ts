@@ -6,7 +6,7 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 
  * (for example "28th August 2027" in the August 2026 report).
  */
 export function parseReportDate(raw: string, month: string): { date: string | null; mismatch: boolean } {
-  const m = raw.trim().toLowerCase().match(/^(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)\s+(\d{4})$/);
+  const m = raw.trim().toLowerCase().match(/^(\d{1,2})(?:st|nd|rd|th)?\s*([a-z]+)\s+(\d{4})$/);
   if (!m) return { date: null, mismatch: true };
   const day = Number(m[1]);
   const mi = MONTHS.indexOf(m[2]);

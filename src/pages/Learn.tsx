@@ -51,6 +51,9 @@ export function Learn() {
           <p>Each monthly report gives two totals per brand: the sum of its placement tables and the figure on its headline chart. They should match and usually do not. Reconciling means putting the figures side by side, measuring the gap and explaining it row by row.</p>
           <p>The Adjusted basis starts from the tables, removes flagged duplicates and the excluded vacancy ad, and moves the misfiled row to its correct brand. It is the default because every change is traceable.</p>
         </Note>
+        <Note title="Missing and invalid months">
+          <p>No report was received for February or March 2026, and May 2026&rsquo;s headline charts are copies of April. Missing months stay blank: no zero bars, no lines drawn through them, no interpolation. A change is only calculated between two consecutive reported months, so April 2026 has no month-on-month figure.</p>
+        </Note>
         <Note title="Month-on-month change versus absolute values">
           <p>A percentage change says how fast something moved; the absolute value says how much is at stake. A 100% rise from {fmtP(5000)} matters less than a 20% rise from {fmtP(200000)}. Read both together, and treat a change from zero as undefined.</p>
         </Note>

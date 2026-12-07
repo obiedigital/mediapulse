@@ -6,8 +6,10 @@ import { fmtMonth } from '../lib/format';
 
 export const NAV: { id: Page; label: string }[] = [
   { id: 'summary', label: 'Executive summary' },
+  { id: 'history', label: '11-month view' },
   { id: 'market', label: 'Market share' },
   { id: 'competitors', label: 'Competitors' },
+  { id: 'orange', label: 'Orange portfolio' },
   { id: 'trends', label: 'Trends and causes' },
   { id: 'quality', label: 'Data quality' },
   { id: 'managers', label: 'Manager views' },
@@ -16,7 +18,7 @@ export const NAV: { id: Page; label: string }[] = [
 ];
 
 function GlobalFilters() {
-  const { url, setUrl, months, selMonths } = useData();
+  const { url, setUrl, months, selMonths, reported } = useData();
   const sel = 'rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm text-ink';
   return (
     <div className="flex flex-wrap items-end gap-x-6 gap-y-3" role="group" aria-label="Global filters">
@@ -24,13 +26,13 @@ function GlobalFilters() {
         <label className="flex flex-col gap-1 text-xs font-medium text-neutral-700">
           From
           <select className={sel} value={selMonths[0]} onChange={(e) => setUrl({ from: e.target.value })}>
-            {months.map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
+            {months.map((m) => <option key={m} value={m}>{fmtMonth(m)}{reported.has(m) ? '' : ' (no report)'}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-neutral-700">
           To
           <select className={sel} value={selMonths[selMonths.length - 1]} onChange={(e) => setUrl({ to: e.target.value })}>
-            {months.map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
+            {months.map((m) => <option key={m} value={m}>{fmtMonth(m)}{reported.has(m) ? '' : ' (no report)'}</option>)}
           </select>
         </label>
       </div>
@@ -52,6 +54,17 @@ function GlobalFilters() {
           ))}
         </div>
       </fieldset>
+      <fieldset className="flex flex-col gap-1.5">
+        <legend className="mb-1 text-xs font-medium text-neutral-700">Treatment</legend>
+        <label className="inline-flex items-center gap-2 text-sm text-ink">
+          <input type="checkbox" className="h-4 w-4 accent-[#FF7900]" checked={url.valueAdd} onChange={(e) => setUrl({ valueAdd: e.target.checked })} />
+          Treat June value-add as paid
+        </label>
+        <label className="inline-flex items-center gap-2 text-sm text-ink">
+          <input type="checkbox" className="h-4 w-4 accent-[#FF7900]" checked={url.exclCorp} onChange={(e) => setUrl({ exclCorp: e.target.checked })} />
+          Exclude corporate notices
+        </label>
+      </fieldset>
     </div>
   );
 }
@@ -65,7 +78,7 @@ function ConfidenceBanner() {
           <span className="inline-block h-2 w-2 rounded-full bg-[#C98A00]" aria-hidden="true" />
           Data confidence: moderate
         </span>
-        <span>Paid print press ads only, valued at published rate card, not actual spend. The reports&rsquo; tables and charts disagree in most months. Showing the <strong>{BASIS_LABEL[basis]}</strong> basis.</span>
+        <span>Paid print press ads only, valued at published rate card, not actual spend. No reports for February and March 2026; May 2026 headline charts are copies of April. Showing the <strong>{BASIS_LABEL[basis]}</strong> basis{url.valueAdd ? '' : ', June value-add excluded'}{url.exclCorp ? ', corporate notices excluded' : ''}.</span>
         {url.page !== 'quality' && (
           <a href={hrefFor(url, { page: 'quality' })} className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-2">See data quality</a>
         )}
@@ -85,7 +98,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="inline-block h-8 w-8 bg-orange" aria-hidden="true" />
             <span className="text-lg font-semibold tracking-tight">Orange Botswana <span className="font-normal text-neutral-300">Media Insights</span></span>
           </a>
-          <p className="text-xs text-neutral-300">Paid print press, Orange, Mascom and BTC</p>
+          <p className="text-xs text-neutral-300">Paid print press, Orange, Mascom and BTC, Oct 2025 to Oct 2026</p>
         </div>
         <nav aria-label="Pages" className="mx-auto max-w-7xl overflow-x-auto px-3 sm:px-6">
           <ul className="flex gap-1">

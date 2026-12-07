@@ -35,16 +35,22 @@ export function fmtMonth(m: string, long = false): string {
   return `${(long ? MONTH_LONG : MONTH_SHORT)[mo - 1]} ${y}`;
 }
 
-export function fmtMonthShort(m: string): string {
+function monthName(m: string): string {
   const mo = Number(m.split('-')[1]);
   return MONTH_SHORT[mo - 1] ?? m;
+}
+
+/** Axis label with a two-digit year, e.g. Oct ’25 */
+export function fmtMonthShort(m: string): string {
+  const [y] = m.split('-');
+  return `${monthName(m)} ’${y.slice(2)}`;
 }
 
 export function fmtMonthRange(months: string[]): string {
   if (!months.length) return 'no months';
   if (months.length === 1) return fmtMonth(months[0]);
   const a = months[0], b = months[months.length - 1];
-  return a.slice(0, 4) === b.slice(0, 4) ? `${fmtMonthShort(a)} to ${fmtMonth(b)}` : `${fmtMonth(a)} to ${fmtMonth(b)}`;
+  return a.slice(0, 4) === b.slice(0, 4) ? `${monthName(a)} to ${fmtMonth(b)}` : `${fmtMonth(a)} to ${fmtMonth(b)}`;
 }
 
 export function fmtDate(iso: string | null): string {

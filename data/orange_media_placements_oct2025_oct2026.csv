@@ -1,0 +1,443 @@
+month,week,brand_reported,brand_adjusted,product_raw,product_group,is_corporate,publication,date_raw,size,cost_ratecard_bwp,quality_flag,include_in_adjusted,source
+2025-10,1,Orange,Orange,Roaming Bundles,Roaming,no,The Voice,3rd October 2025,20x7 full colour,9795.63,,yes,2025-10 p.4
+2025-10,1,Orange,Orange,Maxit App,Super-app (MaxIt),no,Mmegi,3rd October 2025,28x5 full colour,9256.27,,yes,2025-10 p.4
+2025-10,1,Orange,Orange,Iphone 13,Devices,no,Sunday Standard,5th October 2025,54x3 full colour,10680.0,,yes,2025-10 p.4
+2025-10,2,Orange,Orange,Maxit App,Super-app (MaxIt),no,Daily News,7th October 2025,8x7 full colour,3330.0,,yes,2025-10 p.5
+2025-10,2,Orange,Orange,Duela Easy,Unclassified,no,The Voice,10TH October 2025,20x7 full colour,9795.63,,yes,2025-10 p.5
+2025-10,2,Orange,Orange,Roaming Bundles,Roaming,no,Sunday Standard,12th October 2025,54x3 full colour,10680.0,,yes,2025-10 p.5
+2025-10,3,Orange,Orange,Thuntsha Summer,Sponsorship & events,no,The Voice,17th October 2025,20x7 full colour,9795.63,,yes,2025-10 p.6
+2025-10,3,Orange,Orange,Orange 5G,Network & data,no,The Voice,17th October 2025,40x7 full colour,15710.0,,yes,2025-10 p.6
+2025-10,3,Orange,Orange,Roaming Bundles,Roaming,no,Mmegi,17th October 2025,20x7 full colour,9256.27,,yes,2025-10 p.6
+2025-10,3,Orange,Orange,IMT,Unclassified,no,Sunday Standard,19th October 2025,54x3 full colour,10680.0,,yes,2025-10 p.6
+2025-10,4,Orange,Orange,Orange 4G,Network & data,no,The Voice,24th October 2025,20x7 full colour,9795.63,,yes,2025-10 p.7
+2025-10,4,Orange,Orange,Roaming Bundles,Roaming,no,Mmegi,24th October 2025,20x7 full colour,9256.27,,yes,2025-10 p.7
+2025-10,4,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,26th October 2025,54x3 full colour,10680.0,,yes,2025-10 p.7
+2025-10,5,Orange,Orange,Atlega,Unclassified,no,Daily News,28th October 2025,8x7 full colour,3330.0,,yes,2025-10 p.8
+2025-10,5,Orange,Orange,Trolley Dash,Sponsorship & events,no,The Voice,31st October 2025,20x7 full colour,9795.63,,yes,2025-10 p.8
+2025-10,5,Orange,Orange,Maxit,Super-app (MaxIt),no,Mmegi,31st October 2025,20x7 full colour,9256.27,,yes,2025-10 p.8
+2025-10,1,Mascom,Mascom,AFCON,Sponsorship & events,no,The Voice,3rd October 2025,8x7 full colour,5323.0,,yes,2025-10 p.18
+2025-10,1,Mascom,Mascom,MySurf,Network & data,no,Mmegi,3rd October 2025,8x7 full colour,6018.0,,yes,2025-10 p.18
+2025-10,1,Mascom,Mascom,MyFlexiPlan,Network & data,no,Sunday Standard,4th October 2025,10x11 full colour,8362.64,,yes,2025-10 p.18
+2025-10,2,Mascom,Mascom,MyZaka,Mobile money,no,The Voice,10th October 2025,8x7 full colour,5323.0,,yes,2025-10 p.19
+2025-10,2,Mascom,Mascom,AFCON,Sponsorship & events,no,Mmegi,10th October 2025,8x7 full colour,6018.0,,yes,2025-10 p.19
+2025-10,2,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,10th October 2025,20x7 full colour,10470.0,,yes,2025-10 p.19
+2025-10,2,Mascom,Mascom,MyEvent Wi-FI,Network & data,no,Weekend Post,11th October 2025,20x7 full colour,8665.0,,yes,2025-10 p.19
+2025-10,2,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,10th October 2025,40x3 full colour,7765.0,,yes,2025-10 p.19
+2025-10,2,Mascom,Mascom,MyFlexi Plan,Network & data,no,Sunday Standard,12th October 2025,10x11 full colour,8362.64,,yes,2025-10 p.19
+2025-10,3,Mascom,Mascom,Your Deal,Bundles & promos,no,The Voice,17th October 2025,8x7 full colour,5323.0,,yes,2025-10 p.20
+2025-10,3,Mascom,Mascom,Masika le Ditsala,Community / CSR,no,Mmegi,17th October 2025,8x7 full colour,6018.0,,yes,2025-10 p.20
+2025-10,3,Mascom,Mascom,Unlock More Rewards,Bundles & promos,no,Business Weekly,17th October 2025,20x7 full colour,8665.0,,yes,2025-10 p.20
+2025-10,3,Mascom,Mascom,Unlock More Rewards,Bundles & promos,no,Weekend Post,18th October 2025,50x3 full colour,9500.0,,yes,2025-10 p.20
+2025-10,3,Mascom,Mascom,WI-FI,Network & data,no,Sunday Standard,19th October 2025,10x11 full colour,8362.64,,yes,2025-10 p.20
+2025-10,4,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,The Voice,24th October 2025,8x7 full colour,5323.0,,yes,2025-10 p.21
+2025-10,4,Mascom,Mascom,Re Mo Teng,Sponsorship & events,no,Mmegi,24th October 2025,8x7 full colour,6018.0,,yes,2025-10 p.21
+2025-10,4,Mascom,Mascom,MyZakaPay,Mobile money,no,Business Weekly,24th October 2025,28x5 full colour,8665.0,,yes,2025-10 p.21
+2025-10,4,Mascom,Mascom,WI-FI,Network & data,no,Sunday Standard,26th October 2025,10x11 full colour,8362.64,,yes,2025-10 p.21
+2025-10,5,Mascom,Mascom,MyMix,Bundles & promos,no,The Voice,31st October 2025,8x7 full colour,5323.0,,yes,2025-10 p.22
+2025-10,5,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,31st October 2025,8x7 full colour,6018.0,,yes,2025-10 p.22
+2025-10,5,Mascom,Mascom,Stay Connected,Bundles & promos,no,Business Weekly,31st October 2025,28x5 full colour,8665.0,,yes,2025-10 p.22
+2025-10,2,BTC,BTC,Tariffs,Bundles & promos,no,Guardian,10th October 2025,40x7 full colour,16552.0,,yes,2025-10 p.32
+2025-10,2,BTC,BTC,Tariffs,Bundles & promos,no,Guardian,10th October 2025,40x7 full colour,16552.0,duplicate_row,no,2025-10 p.32
+2025-10,2,BTC,BTC,45GB Data,Network & data,no,The Patriot,12th October 2025,10x11 full colour,5520.0,,yes,2025-10 p.32
+2025-10,2,BTC,BTC,45GB Data,Network & data,no,The Patriot,19th October 2025,10x11 full colour,5520.0,,yes,2025-10 p.32
+2025-10,4,BTC,BTC,BTC Champions,Sponsorship & events,no,Midweek Sun,22nd October 2025,40x7 full colour,14760.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,Mobile App,Bundles & promos,no,Mmegi,24th October 2025,28x5 full colour,10470.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,Mobile App,Bundles & promos,no,The Voice,24th October 2025,28x5 full colour,9355.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,BTC Champions,Sponsorship & events,no,Guardian,24th October 2025,40x7 full colour,16552.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,Mobile App,Bundles & promos,no,Weekend Post,25th October 2025,40x7 full colour,16260.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,BTC Champions,Sponsorship & events,no,Weekend Post,25th October 2025,Full Page full colour,27700.0,,yes,2025-10 p.34
+2025-10,4,BTC,BTC,BTC Champions,Sponsorship & events,no,Sunday Standard,26th October 2025,Full Page full colour,17202.64,,yes,2025-10 p.34
+2025-10,5,BTC,BTC,Music Festival,Sponsorship & events,no,The Voice,31st October 2025,28x5 full colour,9355.0,,yes,2025-10 p.35
+2025-10,5,BTC,BTC,Unlimited Internet,Home & fixed,no,Business Weekly,31st October 2025,20x7 full colour,8665.0,,yes,2025-10 p.35
+2025-11,1,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,2nd November 2025,54x3 full colour,10680.0,,yes,2025-11 p.4
+2025-11,1,Orange,Orange,AMI,Unclassified,no,The Voice,7th November 2025,20x7 full colour,9795.63,,yes,2025-11 p.4
+2025-11,1,Orange,Orange,OM & Access Bank,Mobile money,no,Mmegi,7th November 2025,28x5 full colour,9256.27,,yes,2025-11 p.4
+2025-11,1,Orange,Orange,Roaming Bundles,Roaming,no,Sunday Standard,9th November 2025,54x3 full colour,10680.0,,yes,2025-11 p.4
+2025-11,2,Orange,Orange,OM- ACCESS BANK,Mobile money,no,Daily News,11th November 2025,8x7 full colour,3330.0,,yes,2025-11 p.5
+2025-11,2,Orange,Orange,AMI,Unclassified,no,The Voice,14th November 2025,20x7 full colour,9795.63,,yes,2025-11 p.5
+2025-11,2,Orange,Orange,Orange EA Sports,Sponsorship & events,no,The Voice,14th November 2025,40x7 full colour,15710.0,,yes,2025-11 p.5
+2025-11,2,Orange,Orange,Maxit App,Super-app (MaxIt),no,Mmegi,14th November 2025,20x7 full colour,9256.27,,yes,2025-11 p.5
+2025-11,2,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,16th November 2025,54x3 full colour,10680.0,,yes,2025-11 p.5
+2025-11,3,Orange,Orange,Konnecta 5G,Network & data,no,The Voice,21st November 2025,20x7 full colour,9795.63,,yes,2025-11 p.6
+2025-11,3,Orange,Orange,Roaming Bundles,Roaming,no,Mmegi,21st November 2025,20x7 full colour,9256.27,,yes,2025-11 p.6
+2025-11,3,Orange,Orange,Iphone13,Devices,no,Sunday Standard,23rd November 2025,54x3 full colour,10680.0,,yes,2025-11 p.6
+2025-11,4,Orange,Orange,OM- ACCESS BANK,Mobile money,no,Daily News,11th November 2025,8x7 full colour,3330.0,date_suspect (scan shows 25 Nov),yes,2025-11 p.7
+2025-11,4,Orange,Orange,Orange 5 G,Network & data,no,The Voice,28th November 2025,20x7 full colour,9795.63,,yes,2025-11 p.7
+2025-11,4,Orange,Orange,Piano Sunsets,Sponsorship & events,no,Mmegi,28th November 2025,20x7 full colour,9256.27,,yes,2025-11 p.7
+2025-11,4,Orange,Orange,Roaming Bundles,Roaming,no,Sunday Standard,30th November 2025,54x3 full colour,10680.0,,yes,2025-11 p.7
+2025-11,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,2nd November 2025,10x11 full colour,8362.64,,yes,2025-11 p.16
+2025-11,1,Mascom,Mascom,Re Mo Teng- AFCON,Sponsorship & events,no,The Voice,7th November 2025,8x7 full colour,5323.0,,yes,2025-11 p.16
+2025-11,1,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,7th November 2025,8x7 full colour,6018.0,,yes,2025-11 p.16
+2025-11,1,Mascom,Mascom,MyZakaPay,Mobile money,no,Business Weekly,7th November 2025,20x7 full colour,8665.0,,yes,2025-11 p.16
+2025-11,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Weekend Post,8th November 2025,10x10 full colour,6900.0,,yes,2025-11 p.16
+2025-11,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,9th November 2025,10x11 full colour,8362.64,,yes,2025-11 p.16
+2025-11,2,Mascom,Mascom,Mascom Live Session,Sponsorship & events,no,The Voice,14th November 2025,8x7 full colour,5323.0,,yes,2025-11 p.17
+2025-11,2,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,14th November 2025,8x7 full colour,6018.0,,yes,2025-11 p.17
+2025-11,2,Mascom,Mascom,Mascom Live Session,Sponsorship & events,no,Mmegi,14th November 2025,20x7 full colour,10470.0,,yes,2025-11 p.17
+2025-11,2,Mascom,Mascom,Mascom Live Session,Sponsorship & events,no,Business Weekly,14th November 2025,20x7 full colour,8665.0,,yes,2025-11 p.17
+2025-11,2,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,14th November 2025,40x3 full colour,7765.0,,yes,2025-11 p.17
+2025-11,2,Mascom,Mascom,MyEvent Wifi,Network & data,no,Sunday Standard,16th November 2025,10x11 full,8362.64,,yes,2025-11 p.17
+2025-11,3,Mascom,Mascom,Mascom Live sessions,Sponsorship & events,no,The Voice,21st November 2025,8x7 full colour,5323.0,,yes,2025-11 p.18
+2025-11,3,Mascom,Mascom,MySurf Lite,Network & data,no,Mmegi,21st November 2025,8x7 full colour,6018.0,,yes,2025-11 p.18
+2025-11,3,Mascom,Mascom,Vacancy,Excluded (vacancy),no,Business Weekly,21st November 2025,20x7 full colour,8665.0,excluded_by_report_rule,no,2025-11 p.18
+2025-11,3,Mascom,Mascom,Re Mo Teng- Afcon,Sponsorship & events,no,Business Weekly,21st November 2025,50x3 full colour,9500.0,,yes,2025-11 p.18
+2025-11,3,Mascom,Mascom,Mascom Live sessions,Sponsorship & events,no,Sunday Standard,23rd November 2025,10x11 full colour,8362.64,,yes,2025-11 p.18
+2025-11,4,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,The Voice,28th November 2025,8x7 full colour,5323.0,,yes,2025-11 p.19
+2025-11,4,Mascom,Mascom,MySurf,Network & data,no,Mmegi,28th November 2025,8x7 full colour,6018.0,,yes,2025-11 p.19
+2025-11,4,Mascom,Mascom,NOTICE,Corporate notice,yes,Mmegi,28th November 2025,28x5 full colour,10470.0,,yes,2025-11 p.19
+2025-11,4,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,30th November 2025,10x11 full colour,8362.64,,yes,2025-11 p.19
+2025-11,1,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Sunday Standard,2nd November 2025,40x7 full colour,17202.64,,yes,2025-11 p.27
+2025-11,1,BTC,BTC,Turn Up Bundles,Network & data,no,The Voice,7th November 2025,28x5 Full colour,9355.0,,yes,2025-11 p.27
+2025-11,1,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Weekend Post,9th November 2025,54x3 Full colour,11222.64,,yes,2025-11 p.27
+2025-11,1,BTC,BTC,Unlimited Home Internet,Home & fixed,no,The Patriot,9th November 2025,10x11 full colour,8362.64,,yes,2025-11 p.27
+2025-11,1,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Sunday Standard,9th November 2025,54x3 Full colour,11222.64,,yes,2025-11 p.27
+2025-11,2,BTC,BTC,45GB for P45,Network & data,no,The Voice,14th November 2025,28x5 full colour,9355.0,,yes,2025-11 p.28
+2025-11,2,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Business Weekly,14th November 2025,28x5 full colour,8665.0,,yes,2025-11 p.28
+2025-11,2,BTC,BTC,TurnUp bundle,Network & data,no,Mmegi,14th November 2025,28x5 full colour,10470.0,,yes,2025-11 p.28
+2025-11,2,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Sunday Standard,16th November 2025,54x3 full colour,11222.64,,yes,2025-11 p.28
+2025-11,3,BTC,BTC,TurnUp Bundle,Network & data,no,The Voice,21st November 2025,28x5 full colour,9355.0,,yes,2025-11 p.29
+2025-11,3,BTC,BTC,Re Mmogo,Community / CSR,no,Mmegi,21st November 2025,28x5 full colour,10470.0,,yes,2025-11 p.29
+2025-11,3,BTC,BTC,Re Mmogo,Community / CSR,no,Weekend Post,22nd November 2025,40x7 full colour,17202.64,,yes,2025-11 p.29
+2025-11,3,BTC,BTC,Unlimited Home Internet,Home & fixed,no,Sunday Standard,23rd November 2025,10x11 full colour,8362.64,,yes,2025-11 p.29
+2025-11,4,BTC,BTC,Crazy Deals,Bundles & promos,no,Mmegi,28th November 2025,28x5 full colour,10470.0,,yes,2025-11 p.30
+2025-11,4,BTC,BTC,Crazy Deals,Bundles & promos,no,The Voice,28th November 2025,28x5 full colour,9355.0,,yes,2025-11 p.30
+2025-12,1,Orange,Orange,OM + ABSA,Mobile money,no,The Voice,5th December 2025,20x7 full colour,9795.63,,yes,2025-12 p.4
+2025-12,1,Orange,Orange,Tender Notice,Excluded (tender notice),no,The Voice,5th December 2025,40x7 full colour,15710.0,excluded_by_report_rule,no,2025-12 p.4
+2025-12,1,Orange,Orange,Tender Notice,Excluded (tender notice),no,Mmegi,5th December 2025,28x5 full colour,9256.27,excluded_by_report_rule,no,2025-12 p.4
+2025-12,1,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,7th December 2025,54x3 full colour,10680.0,,yes,2025-12 p.4
+2025-12,2,Orange,Orange,OM+ ABSA,Mobile money,no,Daily News,9th December 2025,8x7 full colour,3330.0,,yes,2025-12 p.5
+2025-12,2,Orange,Orange,PACERS,Sponsorship & events,no,The Voice,12th December 2025,20x7 full colour,9795.63,,yes,2025-12 p.5
+2025-12,2,Orange,Orange,Orange 5G,Network & data,no,Mmegi,12th December 2025,20x7 full colour,9256.27,,yes,2025-12 p.5
+2025-12,2,Orange,Orange,Maxit App,Super-app (MaxIt),no,Sunday Standard,14th December 2025,54x3 full colour,10680.0,,yes,2025-12 p.5
+2025-12,3,Orange,Orange,OM & Access Bank,Mobile money,no,The Voice,19th December 2025,20x7 full colour,9795.63,,yes,2025-12 p.6
+2025-12,3,Orange,Orange,DayClub,Sponsorship & events,no,Mmegi,19th December 2025,20x7 full colour,9256.27,,yes,2025-12 p.6
+2025-12,3,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,21st December 2025,54x3 full colour,10680.0,,yes,2025-12 p.6
+2025-12,1,Mascom,Mascom,MySurf,Network & data,no,The Voice,5th December 2025,8x7 full colour,5323.0,,yes,2025-12 p.14
+2025-12,1,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,Mmegi,5th December 2025,8x7 full colour,6018.0,,yes,2025-12 p.14
+2025-12,1,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,Weekend Post,6th December 2025,10x10 full colour,6900.0,,yes,2025-12 p.14
+2025-12,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,7th December 2025,10x11 full colour,8362.64,,yes,2025-12 p.14
+2025-12,2,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,The Voice,12th December 2025,8x7 full colour,5323.0,,yes,2025-12 p.15
+2025-12,2,Mascom,Mascom,MySurf,Network & data,no,Mmegi,12th December 2025,8x7 full colour,6018.0,,yes,2025-12 p.15
+2025-12,2,Mascom,Mascom,Roaming Rates,Roaming,no,Mmegi,12th December 2025,20x7 full colour,10470.0,,yes,2025-12 p.15
+2025-12,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,14th December 2025,10x11 full colour,8362.64,,yes,2025-12 p.15
+2025-12,3,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,The Voice,19th December 2026,28x5 full colour,5323.0,,yes,2025-12 p.16
+2025-12,3,Mascom,Mascom,Roaming Rates,Roaming,no,The Voice,19th December 2026,40x7 full colour,16075.0,,yes,2025-12 p.16
+2025-12,3,Mascom,Mascom,MyZaka,Mobile money,no,The Voice,19th December 2026,20x7 full colour,9355.0,,yes,2025-12 p.16
+2025-12,3,Mascom,Mascom,MyMix,Bundles & promos,no,Mmegi,19th December 2026,28x5 full colour,6018.0,,yes,2025-12 p.16
+2025-12,3,Mascom,Mascom,Mascom & Air Botswana,Bundles & promos,no,Sunday Standard,21st December 2026,10x11 full colour,8362.64,,yes,2025-12 p.16
+2025-12,1,BTC,BTC,Financial results,Corporate notice,yes,Guardian,5th December 2025,40x14 full colour,30244.0,,yes,2025-12 p.23
+2025-12,1,BTC,BTC,45GB for P45,Network & data,no,The Voice,5th December 2025,28x5 full colour,9355.0,,yes,2025-12 p.23
+2025-12,1,BTC,BTC,Unlimited Interenet,Home & fixed,no,The Patriot,7th December 2025,10x10 full colour,5420.0,,yes,2025-12 p.23
+2025-12,2,BTC,BTC,Music Festival,Sponsorship & events,no,The Voice,12th December 2025,28x5 full colour,9355.0,,yes,2025-12 p.24
+2025-12,2,BTC,BTC,Music Festival,Sponsorship & events,no,Mmegi,12th December 2025,28x5 full colour,10470.0,,yes,2025-12 p.24
+2025-12,2,BTC,BTC,Music Festival,Sponsorship & events,no,Weekend Post,13th December 2025,54x3 full colour,11222.64,,yes,2025-12 p.24
+2025-12,2,BTC,BTC,Music Festival,Sponsorship & events,no,The Patriot,14th December 2025,10x10 full colour,5420.0,,yes,2025-12 p.24
+2025-12,3,BTC,BTC,TurnUp Bundle,Network & data,no,The Voice,19th December 2026,28x5 full colour,9355.0,,yes,2025-12 p.25
+2025-12,3,BTC,BTC,ReMmogo,Community / CSR,no,Mmegi,19th December 2026,40x7 full colour,10470.0,,yes,2025-12 p.25
+2026-01,1,Orange,Orange,Maxit App,Super-app (MaxIt),no,The Voice,9th January 2026,20x7 full colour,9795.63,,yes,2026-01 p.4
+2026-01,1,Orange,Orange,Orange 5G,Network & data,no,Mmegi,9th January 2026,20x7 full colour,9256.27,,yes,2026-01 p.4
+2026-01,2,Orange,Orange,Absa MobiTap,Mobile money,no,Daily News,13th January 2026,8x7 full colour,3330.0,,yes,2026-01 p.5
+2026-01,2,Orange,Orange,Maxit App,Super-app (MaxIt),no,The Voice,16th January 2026,20x7 full colour,9795.63,,yes,2026-01 p.5
+2026-01,2,Orange,Orange,Orange 5G,Network & data,no,Mmegi,16th January 2026,20x7 full colour,9256.27,,yes,2026-01 p.5
+2026-01,2,Orange,Orange,Maxit App,Super-app (MaxIt),no,Sunday Standard,18th January 2026,54x3 full colour,10680.0,,yes,2026-01 p.5
+2026-01,3,Orange,Orange,ABSA MobiTap,Mobile money,no,The Voice,23rd January 2026,20x7 full colour,9795.63,,yes,2026-01 p.6
+2026-01,3,Orange,Orange,Orange 5G,Network & data,no,The Voice,23rd January 2026,40x7 full colour,15710.0,,yes,2026-01 p.6
+2026-01,3,Orange,Orange,Maxit App,Super-app (MaxIt),no,Mmegi,23rd January 2026,20x7 full colour,9256.27,,yes,2026-01 p.6
+2026-01,3,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,25th January 2026,54x3 full colour,10680.0,,yes,2026-01 p.6
+2026-01,4,Orange,Orange,N’stakolle,Unclassified,no,Daily News,27th January 2026,8x7 full colour,3330.0,,yes,2026-01 p.7
+2026-01,4,Orange,Orange,Maxit App,Super-app (MaxIt),no,The Voice,30th January 2026,20x7 full colour,9795.63,,yes,2026-01 p.7
+2026-01,4,Orange,Orange,Roaming Bundles,Roaming,no,Mmegi,30th January 2026,20x7 full colour,9256.27,,yes,2026-01 p.7
+2026-01,1,Mascom,Mascom,MySurf,Network & data,no,The Voice,9th January 2026,8x7 full colour,5323.0,,yes,2026-01 p.15
+2026-01,1,Mascom,Mascom,MyMix,Bundles & promos,no,Mmegi,9th January 2026,8x7 full colour,6018.0,,yes,2026-01 p.15
+2026-01,2,Mascom,Mascom,MySurf,Network & data,no,The Voice,16th January 2026,8x7 full colour,5323.0,,yes,2026-01 p.16
+2026-01,2,Mascom,Mascom,Made4Me Bundles,Bundles & promos,no,Mmegi,16th January 2026,8x7 full colour,6018.0,,yes,2026-01 p.16
+2026-01,2,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,16th January 2026,20x7 full colour,10470.0,,yes,2026-01 p.16
+2026-01,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Business Weekly,16th January 2026,20x7 full colour,8665.0,,yes,2026-01 p.16
+2026-01,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,18th January 2026,10x11 full colour,8362.64,,yes,2026-01 p.16
+2026-01,3,Mascom,Mascom,Made4Me Bundles,Bundles & promos,no,The Voice,23rd January 2026,28x5 full colour,5323.0,,yes,2026-01 p.17
+2026-01,3,Mascom,Mascom,Samsung Galaxy A26,Devices,no,Mmegi,23rd January 2026,8x7 full colour,6018.0,,yes,2026-01 p.17
+2026-01,3,Mascom,Mascom,A re Fofe mmogo,Community / CSR,no,Sunday Standard,25th January 2026,10x11 full colour,8362.64,,yes,2026-01 p.17
+2026-01,4,Mascom,Mascom,Samsung Galaxy A26,Devices,no,The Voice,30th January 2026,8x7 full colour,5323.0,,yes,2026-01 p.18
+2026-01,4,Mascom,Mascom,Made4Me Bundles,Bundles & promos,no,Mmegi,30th January 2026,40x7 full colour,17890.0,,yes,2026-01 p.18
+2026-01,4,Mascom,Mascom,Galaxy Range,Devices,no,Mmegi,30th January 2026,20x7 full colour,6018.0,,yes,2026-01 p.18
+2026-01,4,Mascom,Mascom,Galaxy Range,Devices,no,Mmegi,30th January 2026,20x7 full colour,10470.0,,yes,2026-01 p.18
+2026-01,4,Mascom,Mascom,Galaxy Range,Devices,no,Business Weekly,30th January 2026,40x3 full colour,9040.0,,yes,2026-01 p.18
+2026-01,4,Mascom,Mascom,MyZaka Bundles,Mobile money,no,Weekend Post,31st January 2026,10x10 full colour,6900.0,,yes,2026-01 p.18
+2026-01,2,BTC,BTC,45GB for P45,Network & data,no,The Patriot,18th January 2026,10x11 full colour,5520.0,,yes,2026-01 p.27
+2026-01,3,BTC,BTC,45GB for P45,Network & data,no,The Patriot,25th January 2026,10x11 full colour,5520.0,,yes,2026-01 p.28
+2026-01,4,BTC,BTC,Unlimited Internet,Home & fixed,no,Business Weekly,30th January 2026,28x5 full colour,8665.0,,yes,2026-01 p.29
+2026-01,4,BTC,BTC,Smega,Mobile money,no,The Voice,30th January 2026,28x5 full colour,9355.0,,yes,2026-01 p.29
+2026-04,1,Orange,Orange,BuaLeNna,Unclassified,no,The Voice,3rd April 2026,28x5 full colour,9795.63,,yes,2026-04 p.4
+2026-04,1,Orange,Orange,Roaming Bundles,Roaming,no,Mmegi,3rd April 2026,20x7 full colour,9256.27,,yes,2026-04 p.4
+2026-04,1,Orange,Orange,MaxIt,Super-app (MaxIt),no,Sunday Standard,5th April 2026,54x3 full colour,10680.0,,yes,2026-04 p.4
+2026-04,2,Orange,Orange,Orange Money,Mobile money,no,The Voice,10thApril 2026,28x5 full colour,9795.63,,yes,2026-04 p.5
+2026-04,2,Orange,Orange,Grand Prix,Sponsorship & events,no,Mmegi,10thApril 2026,20x7 full colour,9256.27,,yes,2026-04 p.5
+2026-04,2,Orange,Orange,MaxIt,Super-app (MaxIt),no,Sunday Standard,12thApril 2026,54x3 full colour,10680.0,,yes,2026-04 p.5
+2026-04,3,Orange,Orange,Grand Prix,Sponsorship & events,no,The Voice,17th April 2026,20x7 full colour,9795.63,,yes,2026-04 p.6
+2026-04,3,Orange,Orange,FA Cup Fixtures,Sponsorship & events,no,Mmegi,17th April 2026,20x7 full colour,9256.27,,yes,2026-04 p.6
+2026-04,3,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,19th April 2026,54x3 full colour,10680.0,,yes,2026-04 p.6
+2026-04,4,Orange,Orange,OM- Re keteka 15,Mobile money,no,Daily News,21st April 2026,8x7 full colour,3330.0,,yes,2026-04 p.7
+2026-04,4,Orange,Orange,Max it App,Super-app (MaxIt),no,The Voice,24th April 2026,20x7 full colour,9795.63,,yes,2026-04 p.7
+2026-04,4,Orange,Orange,FA CUP Fixtures,Sponsorship & events,no,Mmegi,24th April 2026,20x7 full colour,9256.27,,yes,2026-04 p.7
+2026-04,4,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,26th April 2026,54x3 full colour,10680.0,,yes,2026-04 p.7
+2026-04,1,Mascom,Mascom,Made4Me,Bundles & promos,no,The Voice,3rd April 2026,8x7 full colour,5323.0,,yes,2026-04 p.15
+2026-04,1,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,3rd April 2026,8x7 full colour,6018.0,,yes,2026-04 p.15
+2026-04,1,Mascom,Mascom,MyHome Fibre,Home & fixed,no,Sunday Standard,5th April 2026,10x11 full colour,8362.64,,yes,2026-04 p.15
+2026-04,2,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,The Voice,10th April 2026,8x7 full colour,5323.0,,yes,2026-04 p.16
+2026-04,2,Mascom,Mascom,Made4Me,Bundles & promos,no,Mmegi,10th April 2026,8x7 full colour,6018.0,,yes,2026-04 p.16
+2026-04,2,Mascom,Mascom,MyHomeFibre,Home & fixed,no,Mmegi,10th April 2026,20x7 full colour,10470.0,,yes,2026-04 p.16
+2026-04,2,Mascom,Mascom,Sip Trunking,Enterprise / B2B,no,Weekend Post,11th April 2026,10x10 full colour,6900.0,,yes,2026-04 p.16
+2026-04,2,Mascom,Mascom,MySurfTurbo,Network & data,no,Sunday Standard,12th April 2026,10x11 full colour,8362.64,,yes,2026-04 p.16
+2026-04,3,Mascom,Mascom,Made4Me,Bundles & promos,no,The Voice,17th April 2026,28x5 full colour,5323.0,,yes,2026-04 p.17
+2026-04,3,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,17th April 2026,8x7 full colour,6018.0,,yes,2026-04 p.17
+2026-04,3,Mascom,Mascom,MySatellite,Home & fixed,no,Business Weekly,17th April 2026,20x7 full colour,8665.0,,yes,2026-04 p.17
+2026-04,3,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,17th April 2026,40x3 full colour,7765.0,,yes,2026-04 p.17
+2026-04,3,Mascom,Mascom,MyHome Fibre,Home & fixed,no,Sunday Standard,19th April 2026,10x11 full colour,8362.64,,yes,2026-04 p.17
+2026-04,4,Mascom,Mascom,Made4Me,Bundles & promos,no,The Voice,24th April 2026,8x7 full colour,5323.0,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,24th April 2026,8x7 full colour,6018.0,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,Public Notice,Corporate notice,yes,Mmegi,24th April 2026,20x7 full colour,10470.0,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,MyHome Fibre,Home & fixed,no,Business Weekly,24th April 2026,20x7 full colour,8665.0,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,Samsung S25 Ultra,Devices,no,Weekend Post,25th April 2026,50x3 full colour,9500.0,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,MySurf Turbo,Network & data,no,Sunday Standard,26th April 2026,10x11 full colour,8362.64,,yes,2026-04 p.18
+2026-04,4,Mascom,Mascom,Samsung S25 Ultra,Devices,no,Sunday Standard,26th April 2026,54x3 full colour,11222.64,,yes,2026-04 p.18
+2026-04,1,BTC,BTC,BTC Volte,Network & data,no,Mmegi,3rd April 2026,28x5 full colour,10470.0,,yes,2026-04 p.26
+2026-04,1,BTC,BTC,Run your Home,Home & fixed,no,Sunday Standard,5th April 2026,54x3 full colour,11222.64,,yes,2026-04 p.26
+2026-04,2,BTC,BTC,Home Upgrade,Home & fixed,no,Weekend Post,11th April 2026,35.5x7 full colour,14622.0,,yes,2026-04 p.27
+2026-04,3,BTC,BTC,BTC Volte,Network & data,no,The Patriot,19th April 2026,10x11 full colour,5420.0,,yes,2026-04 p.28
+2026-04,4,BTC,BTC,Upgrade,Home & fixed,no,Mmegi,24thApril 2026,28x5 full colour,10470.0,,yes,2026-04 p.29
+2026-04,4,BTC,BTC,Run Your Home,Home & fixed,no,Business Weekly,24thApril 2026,28x5 Full colour,8665.0,,yes,2026-04 p.29
+2026-04,4,BTC,BTC,Smega Wallet,Mobile money,no,Sunday Standard,24thApril 2026,54x3 Full colour,11222.64,,yes,2026-04 p.29
+2026-04,4,BTC,BTC,BTC Volte,Network & data,no,The Patriot,24thApril 2026,10x10 full colour,5420.0,,yes,2026-04 p.29
+2026-05,1,Orange,Orange,FA Cup Fixtures,Sponsorship & events,no,The Voice,1st May 2026,28x5 full colour,9795.63,,yes,2026-05 p.4
+2026-05,1,Orange,Orange,FA Cup Fixtures,Sponsorship & events,no,Mmegi,1st May 2026,20x7 full colour,9256.27,,yes,2026-05 p.4
+2026-05,1,Orange,Orange,OM-Limit Increase,Mobile money,no,Sunday Standard,3rd May 2026,54x3 full colour,10680.0,,yes,2026-05 p.4
+2026-05,2,Orange,Orange,OM- Limit Increase,Mobile money,no,Daily News,5th May 2026,8x7 full colour,3330.0,,yes,2026-05 p.5
+2026-05,2,Orange,Orange,FA Cup Fixtures,Sponsorship & events,no,The Voice,8th May 2026,28x5 full colour,9795.63,,yes,2026-05 p.5
+2026-05,2,Orange,Orange,OM-Limit Increase,Mobile money,no,Mmegi,8th May 2026,20x7 full colour,9256.27,,yes,2026-05 p.5
+2026-05,2,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,10th May 2026,54x3 full colour,10680.0,,yes,2026-05 p.5
+2026-05,3,Orange,Orange,FA Cup,Sponsorship & events,no,The Voice,15th May 2026,20x7 full colour,9795.63,,yes,2026-05 p.6
+2026-05,3,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,The Voice,15th May 2026,40x7 full colour,15710.0,,yes,2026-05 p.6
+2026-05,3,Orange,Orange,Orange 5G,Network & data,no,Mmegi,15th May 2026,20x7 full colour,9256.27,,yes,2026-05 p.6
+2026-05,3,Orange,Orange,Maxit App,Super-app (MaxIt),no,Sunday Standard,17th May 2026,54x3 full colour,10680.0,,yes,2026-05 p.6
+2026-05,4,Orange,Orange,OM- Limit Increase,Mobile money,no,Daily News,19th May 2026,8x7 full colour,3330.0,,yes,2026-05 p.7
+2026-05,4,Orange,Orange,OM- Limit Increase,Mobile money,no,The Voice,22nd May 2026,20x7 full colour,9795.63,,yes,2026-05 p.7
+2026-05,4,Orange,Orange,FA CUP,Sponsorship & events,no,Mmegi,22nd May 2026,20x7 full colour,9256.27,,yes,2026-05 p.7
+2026-05,4,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,Sunday Standard,24th May 2026,54x3 full colour,10680.0,,yes,2026-05 p.7
+2026-05,5,Orange,Orange,FA Cup,Sponsorship & events,no,The Voice,29th May 2026,20x7 full colour,9795.63,,yes,2026-05 p.8
+2026-05,5,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,Mmegi,29th May 2026,20x7 full colour,9256.27,,yes,2026-05 p.8
+2026-05,5,Orange,Orange,Orange 5G,Network & data,no,Sunday Standard,31st May 2026,54x3 full colour,10680.0,,yes,2026-05 p.8
+2026-05,1,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,The Voice,1st May 2026,8x7 full colour,5323.0,,yes,2026-05 p.15
+2026-05,1,Mascom,Mascom,MySurf,Network & data,no,Mmegi,1st May 2026,8x7 full colour,6018.0,,yes,2026-05 p.15
+2026-05,1,Mascom,Mascom,Mascom Softphone,Enterprise / B2B,no,Business Weekly,1st May 2026,20x7 full colour,8665.0,,yes,2026-05 p.15
+2026-05,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,3rd May 2026,10x11 full colour,8362.64,,yes,2026-05 p.15
+2026-05,2,Mascom,Mascom,MySurf,Network & data,no,The Voice,8th May 2026,8x7 full colour,5323.0,,yes,2026-05 p.16
+2026-05,2,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,8th May 2026,8x7 full colour,6018.0,,yes,2026-05 p.16
+2026-05,2,Mascom,Mascom,Mysatellite,Home & fixed,no,Business Weekly,8th May 2026,20x7 full colour,8665.0,,yes,2026-05 p.16
+2026-05,2,Mascom,Mascom,Vacancy,Excluded (vacancy),no,Business Weekly,8th May 2026,10x10 full colour,8665.0,excluded_by_report_rule,no,2026-05 p.16
+2026-05,2,Mascom,Mascom,Mascom Softphone,Enterprise / B2B,no,Weekend Post,9th May 2026,10x10 full colour,6900.0,,yes,2026-05 p.16
+2026-05,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,10th May 2026,10x11 full colour,8362.64,,yes,2026-05 p.16
+2026-05,3,Mascom,Mascom,MySurf,Network & data,no,The Voice,15th May 2026,8x7 full colour,5323.0,,yes,2026-05 p.17
+2026-05,3,Mascom,Mascom,Made4Me,Bundles & promos,no,Mmegi,15th May 2026,8x7 full colour,6018.0,,yes,2026-05 p.17
+2026-05,3,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,The Voice,15th May 2026,20x7 full colour,9355.0,,yes,2026-05 p.17
+2026-05,3,Mascom,Mascom,Mascom Softphone,Enterprise / B2B,no,Business Weekly,15th May 2026,40x3 full colour,7765.0,,yes,2026-05 p.17
+2026-05,3,Mascom,Mascom,MySatellite,Home & fixed,no,Sunday Standard,17th May 2026,10x11 full colour,8362.64,,yes,2026-05 p.17
+2026-05,4,Mascom,Mascom,Made4Me,Bundles & promos,no,The Voice,22nd May 2026,8x7 full colour,5323.0,,yes,2026-05 p.18
+2026-05,4,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,22nd May 2026,8x7 full colour,6018.0,,yes,2026-05 p.18
+2026-05,4,Mascom,Mascom,SIP Trunking,Enterprise / B2B,no,Business Weekly,22nd May 2026,20x7 full colour,8665.0,,yes,2026-05 p.18
+2026-05,4,Mascom,Mascom,SIP Trunking,Enterprise / B2B,no,Sunday Standard,24th May 2026,10x11 full colour,8362.64,,yes,2026-05 p.18
+2026-05,5,Mascom,Mascom,Made4Me,Bundles & promos,no,The Voice,29th May 2026,8x7 full colour,5323.0,,yes,2026-05 p.19
+2026-05,5,Mascom,Mascom,Masika le Ditsala,Community / CSR,no,Mmegi,29th May 2026,8x7 full colour,6018.0,,yes,2026-05 p.19
+2026-05,5,Mascom,Mascom,MyHome Fibre,Home & fixed,no,Weekend Post,30th May 2026,50x3 full colour,9500.0,,yes,2026-05 p.19
+2026-05,5,Mascom,Mascom,MySuft Turbo 5G,Network & data,no,Sunday Standard,31st May 2026,10x11 full colour,8362.64,,yes,2026-05 p.19
+2026-05,1,BTC,BTC,BTC Volte,Network & data,no,Sunday Standard,3rd May 2026,10x11 full colour,8362.64,,yes,2026-05 p.28
+2026-05,2,BTC,BTC,BTC Business Powering,Enterprise / B2B,no,Business Weekly,8th May 2026,20x7 full colour,8665.0,,yes,2026-05 p.29
+2026-05,2,BTC,BTC,BTC Drives Growth,Enterprise / B2B,no,Sunday Standard,10th May 2026,35.5x7 full colour,17202.64,,yes,2026-05 p.29
+2026-05,2,BTC,BTC,BTC Trust,Enterprise / B2B,no,Midweek Sun,13th May 2026,28x5 full colour,8810.0,,yes,2026-05 p.29
+2026-05,2,BTC,BTC,BTC Business,Enterprise / B2B,no,Business Weekly,15th May 2026,20x7 full colour,8665.0,,yes,2026-05 p.29
+2026-05,2,BTC,BTC,BTC Business,Enterprise / B2B,no,Mmegi,15th May 2026,20x7 full colour,10470.0,,yes,2026-05 p.29
+2026-05,2,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,Weekend Post,16th May 2026,54x11 full colour,16260.0,,yes,2026-05 p.29
+2026-05,3,BTC,BTC,BTC Starlink,Enterprise / B2B,no,Weekend Post,16th May 2026,40x7 full colour,16260.0,,yes,2026-05 p.30
+2026-05,3,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,Sunday Standard,17th May 2026,54x11 full colour,33530.64,,yes,2026-05 p.30
+2026-05,3,BTC,BTC,BTC Business,Enterprise / B2B,no,Sunday Standard,17th May 2026,54x3 full colour,11222.64,,yes,2026-05 p.30
+2026-05,4,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,Mmegi,22nd May 2026,40x7 full colour,17890.0,,yes,2026-05 p.31
+2026-05,4,BTC,BTC,eSIM,Network & data,no,Mmegi,22nd May 2026,28x5 Full colour,10470.0,,yes,2026-05 p.31
+2026-05,4,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,Sunday Standard,24th May 2026,54x3 Full colour,11222.64,,yes,2026-05 p.31
+2026-05,4,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,The Patriot,24th May 2026,10x10 full colour,5420.0,,yes,2026-05 p.31
+2026-05,5,BTC,BTC,Yarona 4G Smartphone,Devices,no,Business Weekly,29th May 2026,40x7 full colour,8665.0,,yes,2026-05 p.32
+2026-05,5,BTC,BTC,eSIM,Network & data,no,Mmegi,22nd May 2026,28x5 Full colour,10470.0,duplicate_row,no,2026-05 p.32
+2026-05,5,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,Sunday Standard,24th May 2026,54x3 Full colour,11222.64,duplicate_row,no,2026-05 p.32
+2026-05,5,BTC,BTC,Business Digital Solution,Enterprise / B2B,no,The Patriot,24th May 2026,10x10 full colour,5420.0,duplicate_row,no,2026-05 p.32
+2026-06,1,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,The Voice,5th June 2026,28x5 full colour,9795.63,value_add_ambiguous,yes,2026-06 p.4
+2026-06,1,Orange,Orange,Top’a O Pop’e,Unclassified,no,Sunday Standard,7th June 2026,54x3 full colour,10680.0,value_add_ambiguous,yes,2026-06 p.4
+2026-06,2,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,The Voice,14th June 2026,28x5 full colour,9795.63,value_add_ambiguous,yes,2026-06 p.5
+2026-06,2,Orange,Orange,Top’a O Pop’e,Unclassified,no,Sunday Standard,14th June 2026,54x3 full colour,10680.0,value_add_ambiguous,yes,2026-06 p.5
+2026-06,3,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,The Voice,19th June 2026,28x5 full colour,9795.63,value_add_ambiguous,yes,2026-06 p.6
+2026-06,3,Orange,Orange,Top’a O Pop’e,Unclassified,no,Sunday Standard,21st June 2026,54x3 full colour,10680.0,value_add_ambiguous,yes,2026-06 p.6
+2026-06,4,Orange,Orange,Phikwe Marathon,Sponsorship & events,no,The Voice,26th June 2026,28x5 full colour,9795.63,value_add_ambiguous,yes,2026-06 p.7
+2026-06,4,Orange,Orange,Top’a O Pop’e,Unclassified,no,Sunday Standard,28th June 2026,54x3 full colour,10680.0,value_add_ambiguous,yes,2026-06 p.7
+2026-06,1,Mascom,Mascom,MySurf,Network & data,no,The Voice,5th June 2026,8x7 full colour,5323.0,,yes,2026-06 p.12
+2026-06,1,Mascom,Mascom,Made4Me,Bundles & promos,no,Mmegi,5th June 2026,8x7 full colour,6018.0,,yes,2026-06 p.12
+2026-06,1,Mascom,Mascom,MySurf Turbo,Network & data,no,Business Weekly,5th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.12
+2026-06,1,Mascom,Mascom,Softphone,Enterprise / B2B,no,Sunday Standard,7th June 2026,10x11 full colour,8362.64,,yes,2026-06 p.12
+2026-06,2,Mascom,Mascom,Made4me,Bundles & promos,no,The Voice,12th June 2026,8x7 full colour,5323.0,,yes,2026-06 p.13
+2026-06,2,Mascom,Mascom,Mysurf,Network & data,no,Mmegi,12th June 2026,8x7 full colour,6018.0,,yes,2026-06 p.13
+2026-06,2,Mascom,Mascom,MyZaka Bulk Payment,Mobile money,no,Mmegi,12th June 2026,20x7 full colour,10470.0,,yes,2026-06 p.13
+2026-06,2,Mascom,Mascom,Made4me,Bundles & promos,no,The Voice,12th June 2026,20x7 full colour,9355.0,,yes,2026-06 p.13
+2026-06,2,Mascom,Mascom,Softphone,Enterprise / B2B,no,Business Weekly,12th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.13
+2026-06,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,14th June 2026,10x11 full colour,8362.64,,yes,2026-06 p.13
+2026-06,3,Mascom,Mascom,Masika le Ditsala,Community / CSR,no,The Voice,19th June 2026,8x7 full colour,5323.0,,yes,2026-06 p.14
+2026-06,3,Mascom,Mascom,MySurf,Network & data,no,Mmegi,19th June 2026,8x7 full colour,6018.0,,yes,2026-06 p.14
+2026-06,3,Mascom,Mascom,Softphone,Enterprise / B2B,no,Business Weekly,19th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.14
+2026-06,3,Mascom,Mascom,MySatellite,Home & fixed,no,Sunday Standard,21st June 2026,10x11 full colour,8362.64,,yes,2026-06 p.14
+2026-06,4,Mascom,Mascom,Batanani,Community / CSR,no,The Voice,26th June 2026,8x7 full colour,5323.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,Batanani,Community / CSR,no,Mmegi,26th June 2026,8x7 full colour,6018.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,Masika Di Tsala,Community / CSR,no,Mmegi,26th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,26th June 2026,40x3 full colour,7765.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Business Weekly,26th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,SamSung Galaxy S25,Devices,no,Weekend Post,27th June 2026,50x3 full colour,9500.0,,yes,2026-06 p.15
+2026-06,4,Mascom,Mascom,Batanani,Community / CSR,no,Sunday Standard,28th June 2026,10x11 full colour,8362.64,,yes,2026-06 p.15
+2026-06,1,BTC,BTC,BTC- Trolley dash,Sponsorship & events,no,Business Weekly,5th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.24
+2026-06,1,BTC,BTC,Yarona 4G Smartphone,Devices,no,Mmegi,5th June 2026,28x5 full colour,10470.0,,yes,2026-06 p.24
+2026-06,1,BTC,BTC,Turn Up The Heat,Network & data,no,Weekend Post,6th June 2026,40x7 full colour,14662.5,,yes,2026-06 p.24
+2026-06,1,BTC,BTC,Upgrade To Buffer-Less Binging,Home & fixed,no,The Patriot,7th June 2026,10x11 full colour,5420.0,,yes,2026-06 p.24
+2026-06,2,BTC,BTC,Own Your Mark,Brand platform,no,Weekend Post,13th June 2026,40x7 full colour,16260.0,,yes,2026-06 p.25
+2026-06,2,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,14th June 2026,10x11 full colour,5420.0,,yes,2026-06 p.25
+2026-06,2,BTC,BTC,Upgrade To Buffer-Less Binging,Home & fixed,no,Sunday Standard,14th June 2026,54x3 full colour,11222.64,,yes,2026-06 p.25
+2026-06,3,BTC,BTC,Public Notice,Corporate notice,yes,Midweek Sun,17th June 2026,20x4 full colour,6260.0,,yes,2026-06 p.26
+2026-06,3,BTC,BTC,Public Notice,Corporate notice,yes,The Voice,19th June 2026,20x4 full colour,6475.0,,yes,2026-06 p.26
+2026-06,3,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,19th June 2026,28x5 full colour,10470.0,,yes,2026-06 p.26
+2026-06,3,BTC,BTC,Own Your Mark,Brand platform,no,Business Weekly,19th June 2026,28x5 full colour,8665.0,,yes,2026-06 p.26
+2026-06,3,BTC,BTC,Own Your Mark,Brand platform,no,Weekend Post,20th June 2026,40x7 full colour,16260.0,,yes,2026-06 p.26
+2026-06,3,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,21st June 2026,10x11 full colour,5420.0,,yes,2026-06 p.26
+2026-06,4,BTC,BTC,Own Your Mark,Brand platform,no,Business Weekly,26th June 2026,20x7 full colour,8665.0,,yes,2026-06 p.27
+2026-06,4,BTC,BTC,Own Your Mark,Brand platform,no,Weekend Post,27th June 2026,40x7 full colour,16260.0,,yes,2026-06 p.27
+2026-06,4,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,28th June 2026,10x 10 full colour,5420.0,,yes,2026-06 p.27
+2026-07,1,Mascom,Mascom,Sip Trunking,Enterprise / B2B,no,Sunday Standard,5th July 2026,10X11 full colour,8362.64,,yes,2026-07 slide 11
+2026-07,1,Mascom,Mascom,Batanani Walk,Community / CSR,no,The Voice,10th July 2026,8x7 full colour,5323.0,,yes,2026-07 slide 11
+2026-07,1,Mascom,Mascom,Masika Le Ditsala,Community / CSR,no,Mmegi,10th July 2026,8x7 full colour,6018.0,,yes,2026-07 slide 11
+2026-07,1,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,10th July 2026,20x7 full colour,10470.0,,yes,2026-07 slide 11
+2026-07,1,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,12th July 2026,10x11 full colour,8362.64,,yes,2026-07 slide 11
+2026-07,2,Mascom,Mascom,Batanani Walks,Community / CSR,no,Business Weekly,17th July 2026,20x7 full colour,8665.0,,yes,2026-07 slide 12
+2026-07,2,Mascom,Mascom,Masika Le ditsala,Community / CSR,no,Mmegi,17th July 2026,8x7 full colour,6018.0,,yes,2026-07 slide 12
+2026-07,2,Mascom,Mascom,MyZaka Bulk Payments,Mobile money,no,The Voice,17th July 2026,8x7 full colour,5323.0,,yes,2026-07 slide 12
+2026-07,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,18th July 2026,10x11 full colour,8362.64,,yes,2026-07 slide 12
+2026-07,2,Mascom,Mascom,MyZaka,Mobile money,no,Weekend Post,18th July 2026,10x10 full colour,6900.0,,yes,2026-07 slide 12
+2026-07,3,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,24th July 2026,8x7 full colour,6018.0,,yes,2026-07 slide 13
+2026-07,3,Mascom,Mascom,Batanani Walk,Community / CSR,no,The Voice,24th July 2026,8x7 full colour,5323.0,,yes,2026-07 slide 13
+2026-07,3,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,24th July 2026,20x7 full colour,8665.0,,yes,2026-07 slide 13
+2026-07,3,Mascom,Mascom,MyFlexiPlan,Network & data,no,Weekend Post,25th July 2026,50x3 full colour,9500.0,,yes,2026-07 slide 13
+2026-07,3,Mascom,Mascom,SIP Trucking,Enterprise / B2B,no,Sunday Standard,26th July 2026,10x11 full colour,8362.64,,yes,2026-07 slide 13
+2026-07,4,Mascom,Mascom,Batanani Walk,Community / CSR,no,Mmegi,31st July 2026,8x7 full colour,6018.0,,yes,2026-07 slide 14
+2026-07,4,Mascom,Mascom,Batanani Walk,Community / CSR,no,Business Weekly,31st July 2026,20x7 full colour,8665.0,,yes,2026-07 slide 14
+2026-07,4,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,31st July 2026,40x3 full colour,7765.0,,yes,2026-07 slide 14
+2026-07,4,Mascom,Mascom,Batanani Walk,Community / CSR,no,The Voice,31st July 2026,8x7 full colour,5323.0,,yes,2026-07 slide 14
+2026-07,1,BTC,BTC,Own your Mark,Brand platform,no,The Patriot,05th July 2026,10x11 full colour,5520.0,,yes,2026-07 slide 21
+2026-07,1,BTC,BTC,Own your Mark,Brand platform,no,Mmegi,05th July 2026,28x5 full colour,10470.0,,yes,2026-07 slide 21
+2026-07,1,BTC,BTC,Own your Mark,Brand platform,no,Business Weekly,05th July 2026,28x5 full colour,8665.0,,yes,2026-07 slide 21
+2026-07,2,BTC,BTC,Own your Mark,Brand platform,no,Weekend Post,11th July 2026,10x11 full colour,8980.0,,yes,2026-07 slide 22
+2026-07,2,BTC,BTC,Own your Mark,Brand platform,no,The Patriot,12th July 2026,10x11 full colour,5520.0,,yes,2026-07 slide 22
+2026-07,2,BTC,BTC,BTC App,Bundles & promos,no,Weekend Post,18th July 2026,28x5 full colour,8980.0,,yes,2026-07 slide 22
+2026-07,3,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,24th July 2026,28x5 full colour,10470.0,,yes,2026-07 slide 23
+2026-07,4,BTC,BTC,Public Notice,Corporate notice,yes,Midweek Sun,29th July 2026,20x4 full colour,6260.0,,yes,2026-07 slide 24
+2026-07,4,BTC,BTC,beFree Bundles,Bundles & promos,no,Business Weekly,31st July 2026,28x5 full colour,8665.0,,yes,2026-07 slide 24
+2026-08,1,Mascom,Mascom,Batanani Walk,Community / CSR,no,Sunday Standard,2nd August 2026,10x11 full colour,8362.64,,yes,2026-08 slide 12
+2026-08,1,Mascom,Mascom,MySurf LTE,Network & data,no,Mmegi,7th August 2026,8x7 full colour,6018.0,,yes,2026-08 slide 12
+2026-08,1,Mascom,Mascom,MyZaka,Mobile money,no,The Voice,7th August 2026,8x7 full colour,5323.0,,yes,2026-08 slide 12
+2026-08,1,Mascom,Mascom,My Surf,Network & data,no,Business Weekly,7th August 2026,20x7 full colour,8665.0,,yes,2026-08 slide 12
+2026-08,1,Mascom,Mascom,Mascom Softphone,Enterprise / B2B,no,Sunday Standard,9th August 2026,10x11 full colour,8362.64,,yes,2026-08 slide 12
+2026-08,2,Mascom,Mascom,MySuft LTE,Network & data,no,The Voice,14th August 2026,8x7 full colour,5323.0,,yes,2026-08 slide 13
+2026-08,2,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,14th August 2026,8x7 full colour,6018.0,,yes,2026-08 slide 13
+2026-08,2,Mascom,Mascom,Masika le Ditsala,Community / CSR,no,Mmegi,14th August 2026,20x7 full colour,10470.0,,yes,2026-08 slide 13
+2026-08,2,Mascom,Mascom,Mascom Sofphone,Enterprise / B2B,no,Weekend Post,15th August 2026,10x10 full colour,6900.0,,yes,2026-08 slide 13
+2026-08,2,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,18th August 2026,10x11 full colour,8362.64,,yes,2026-08 slide 13
+2026-08,3,Mascom,Mascom,MySuft LTE,Network & data,no,Mmegi,21st August 2026,8x7 full colour,6018.0,,yes,2026-08 slide 14
+2026-08,3,Mascom,Mascom,Boost it Back Up,Network & data,no,The Voice,21st August 2026,8x7 full colour,5323.0,,yes,2026-08 slide 14
+2026-08,3,Mascom,Mascom,SamSung S25 Ultra,Devices,no,Business Weekly,21st August 2026,20x7 full colour,8665.0,,yes,2026-08 slide 14
+2026-08,3,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,23rd August 2026,10x11 full colour,8362.64,,yes,2026-08 slide 14
+2026-08,4,Mascom,Mascom,Boost it Back Up,Network & data,no,The Voice,28th  August 2026,8x7 full colour,5323.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,28th August 2026,8x7 full colour,6018.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,28th August 2026,40x3 full colour,7765.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,Mascom SoftPhone,Enterprise / B2B,no,Business Weekly,28th August 2026,20x7 full colour,8665.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,SamSung Galaxy S25,Devices,no,Weekend Post,29th August 2026,50x3 full colour,9500.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,Masika le Ditsala,Community / CSR,no,Mmegi,29th August 2026,20x7 full colour,10470.0,,yes,2026-08 slide 15
+2026-08,4,Mascom,Mascom,MySurf Turbo 5G,Network & data,no,Sunday Standard,30th August 2026,10x11 full colour,8362.64,,yes,2026-08 slide 15
+2026-08,1,BTC,BTC,BeFree,Bundles & promos,no,Weekend Post,1st August 2026,40x7 full colour,16260.0,,yes,2026-08 slide 23
+2026-08,1,BTC,BTC,BeFree,Bundles & promos,no,Mmegi,7th August 2026,28x5 full colour,10470.0,,yes,2026-08 slide 23
+2026-08,2,BTC,BTC,Yarona 4G Smartphone,Devices,no,Business Weekly,14th August 2026,28x5 full colour,8665.0,,yes,2026-08 slide 24
+2026-08,4,BTC,BTC,Public Notice,Corporate notice,yes,Mmegi,28th August 2026,20x4 full colour,7290.0,,yes,2026-08 slide 26
+2026-08,4,BTC,BTC,2027 Phonebook,Corporate notice,yes,Business Weekly,28th August 2027,28x5 full colour,8665.0,,yes,2026-08 slide 26
+2026-08,4,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,30th August 2026,10x11 full colour,5520.0,,yes,2026-08 slide 26
+2026-08,4,BTC,BTC,Public Notice,Corporate notice,yes,The Voice,28th August 2026,20x4 full colour,6475.0,,yes,2026-08 slide 26
+2026-08,4,BTC,BTC,2027 Phonebook,Corporate notice,yes,Weekend Post,28th August 2027,40x7 full colour,16260.0,,yes,2026-08 slide 26
+2026-08,4,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,30th August 2026,10x11 full colour,5520.0,duplicate_row,no,2026-08 slide 26
+2026-09,4,Orange,Orange,Vacancy,Excluded (vacancy),no,The Monitor,29th September 2026,28x5 full colour,9210.0,excluded_by_report_rule,no,2026-09 slide 7
+2026-09,1,Mascom,Mascom,MySurf LTE,Network & data,no,Mmegi,4th September 2026,8x7 full colour,6018.0,,yes,2026-09 slide 11
+2026-09,1,Mascom,Mascom,MySpeedBoost,Network & data,no,The Voice,4th September 2026,8x7 full colour,5323.0,,yes,2026-09 slide 11
+2026-09,1,Mascom,Mascom,KYC Update,Compliance,no,Business Weekly,4th September 2026,20x7 full colour,8665.0,,yes,2026-09 slide 11
+2026-09,1,Mascom,Mascom,MySuft Turbo 5G,Network & data,no,Sunday Standard,6th September 2026,10x11 full colour,8362.64,,yes,2026-09 slide 11
+2026-09,2,Mascom,Mascom,KYC Update,Compliance,no,The Voice,11th September 2026,8x7 full colour,5323.0,,yes,2026-09 slide 12
+2026-09,2,Mascom,Mascom,MySpeedBoost,Network & data,no,Mmegi,11th September 2026,8x7 full colour,6018.0,,yes,2026-09 slide 12
+2026-09,2,Mascom,Mascom,KYC Update,Compliance,no,Mmegi,11th September 2026,20x7 full colour,10470.0,,yes,2026-09 slide 12
+2026-09,2,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,11th September 2026,20x7 full colour,8665.0,,yes,2026-09 slide 12
+2026-09,2,Mascom,Mascom,Sip Trucking,Enterprise / B2B,no,Weekend Post,12th September 2026,10x10 full colour,6900.0,,yes,2026-09 slide 12
+2026-09,2,Mascom,Mascom,Mascom Softphone,Enterprise / B2B,no,Sunday Standard,13th September 2026,10x11 full colour,8362.64,,yes,2026-09 slide 12
+2026-09,3,Mascom,Mascom,MySurf LTE Speed,Network & data,no,Mmegi,18th September 2026,8x7 full colour,6018.0,,yes,2026-09 slide 13
+2026-09,3,Mascom,Mascom,KYC Update,Compliance,no,The Voice,18th September 2026,8x7 full colour,5323.0,,yes,2026-09 slide 13
+2026-09,3,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,18th September 2026,20x7 full colour,8665.0,,yes,2026-09 slide 13
+2026-09,3,Mascom,Mascom,KYC Update,Compliance,no,Sunday Standard,20th September 2026,10x11 full colour,8362.64,,yes,2026-09 slide 13
+2026-09,4,Mascom,Mascom,MySurf LTE Speed,Network & data,no,The Voice,25th September 2026,8x7 full colour,5323.0,,yes,2026-09 slide 14
+2026-09,4,Mascom,Mascom,MySurf Lite,Network & data,no,Mmegi,25th September 2026,8x7 full colour,6018.0,,yes,2026-09 slide 14
+2026-09,4,Mascom,Mascom,MySurf,Network & data,no,Business Weekly,25th September 2026,20x7 full colour,8665.0,,yes,2026-09 slide 14
+2026-09,4,Mascom,Mascom,KYC Update,Compliance,no,Sunday Standard,27th September 2026,10x11 full colour,8362.64,,yes,2026-09 slide 14
+2026-09,1,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,13th September 2026,28x5 full colour,5520.0,,yes,2026-09 slide 21
+2026-09,2,BTC,BTC,Own Your Mark,Brand platform,no,Business Weekly,11th September 2026,28x5 full colour,8665.0,,yes,2026-09 slide 22
+2026-09,2,BTC,BTC,AGM Notice,Corporate notice,yes,Business Weekly,11th September 2026,40x14 full colour,27565.0,,yes,2026-09 slide 22
+2026-09,2,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,11th September 2026,28x5 full colour,10470.0,,yes,2026-09 slide 22
+2026-09,2,BTC,BTC,Turn Up The Heat,Network & data,no,Weekend Post,12th September 2026,40x7 full colour,16260.0,,yes,2026-09 slide 22
+2026-09,2,BTC,BTC,AGM Notice,Corporate notice,yes,Sunday Standard,13th September 2026,54x11 full colour,30530.64,,yes,2026-09 slide 22
+2026-09,2,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,13th September 2026,10x11 full colour,5520.0,duplicate_row,no,2026-09 slide 22
+2026-09,3,BTC,BTC,Own Your Mark,Brand platform,no,Business Weekly,18th September 2026,20x7 full colour,8665.0,,yes,2026-09 slide 23
+2026-09,3,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,18th September 2026,20x7 full colour,10470.0,,yes,2026-09 slide 23
+2026-09,3,BTC,BTC,Own Your Mark,Brand platform,no,Weekend Post,19th September 2026,20x10 full colour,12100.0,,yes,2026-09 slide 23
+2026-09,3,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,20th September 2026,10x11 full colour,5520.0,,yes,2026-09 slide 23
+2026-09,3,BTC,BTC,Own Your Mark,Brand platform,no,Sunday Standard,20th September 2026,15x11 full colour,11222.64,,yes,2026-09 slide 23
+2026-09,4,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,25th September 2026,28x5 full colour,10470.0,,yes,2026-09 slide 24
+2026-09,4,BTC,BTC,Own Your Mark l,Brand platform,no,Business Weekly,25th September 2026,28x5 full colour,8665.0,,yes,2026-09 slide 24
+2026-09,4,BTC,BTC,Own Your Mark,Brand platform,no,The Voice,25th September 2026,28x5 full colour,9355.0,,yes,2026-09 slide 24
+2026-09,4,BTC,BTC,Own Your Mark,Brand platform,no,Weekend Post,26th September 2026,40x7 full colour,16260.0,,yes,2026-09 slide 24
+2026-09,4,BTC,BTC,BTC eSim,Network & data,no,Sunday Standard,27th September 2026,54x3 full colour,11224.64,,yes,2026-09 slide 24
+2026-09,4,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,27th September 2026,10x11 full colour,5520.0,,yes,2026-09 slide 24
+2026-10,1,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,9th October 2026,8x7 full colour,6018.0,,yes,2026-10 slide 11
+2026-10,1,Mascom,Mascom,MyZaka,Mobile money,no,The Voice,9th October 2026,8x7 full colour,5323.0,,yes,2026-10 slide 11
+2026-10,1,Mascom,Mascom,MyZaka,Mobile money,no,Weekend Post,10th October 2026,54x3 full colour,9500.0,,yes,2026-10 slide 11
+2026-10,1,Mascom,Mascom,KYC Update,Compliance,no,Sunday Standard,10th October 2026,10x11 full colour,8362.64,,yes,2026-10 slide 11
+2026-10,2,Mascom,Mascom,MyZaka,Mobile money,no,Mmegi,9th October 2026,8x7 full colour,6018.0,duplicate_week,no,2026-10 slide 12
+2026-10,2,Mascom,Mascom,MyZaka,Mobile money,no,The Voice,9th October 2026,8x7 full colour,5323.0,duplicate_week,no,2026-10 slide 12
+2026-10,2,Mascom,Mascom,MyZaka,Mobile money,no,Weekend Post,10th October 2026,54x3 full colour,9500.0,duplicate_week,no,2026-10 slide 12
+2026-10,2,Mascom,Mascom,KYC Update,Compliance,no,Sunday Standard,10th October 2026,10x11 full colour,8362.64,duplicate_week,no,2026-10 slide 12
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,The Voice,16th October 2026,40x7 full colour,16075.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,It starts with You,Rebrand,no,The Voice,16th October 2026,8x7 full colour,5323.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,Mmegi,16th October 2026,8x7 full colour,6018.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,Mmegi,16th October 2026,30x7 full colour,12293.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,Mmegi,16th October 2026,30x7 full colour,17890.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,Weekend Post,17th October 2026,10x11 full colour,6900.0,,yes,2026-10 slide 13
+2026-10,3,Mascom,Mascom,"New Look, Same Legacy",Rebrand,no,Sunday Standard,18th October 2026,10x11 full colour,8362.64,,yes,2026-10 slide 13
+2026-10,4,Mascom,Mascom,New Mascom,Rebrand,no,The Voice,23rd October 2026,8x7 full colour,5323.0,,yes,2026-10 slide 14
+2026-10,4,Mascom,Mascom,New Mascom,Rebrand,no,Mmegi,23rd October 2026,8x7 full colour,6018.0,,yes,2026-10 slide 14
+2026-10,4,Mascom,Mascom,New Mascom,Rebrand,no,Mmegi,23rd October 2026,20x7 full colour,10470.0,,yes,2026-10 slide 14
+2026-10,4,Mascom,Mascom,New Mascom,Rebrand,no,Business Weekly,23rd October 2026,20x7 full colour,8665.0,,yes,2026-10 slide 14
+2026-10,4,Mascom,Mascom,KYC Update,Compliance,no,Sunday Standard,25th October 2026,10x11 full colour,8362.64,,yes,2026-10 slide 14
+2026-10,5,Mascom,Mascom,MySurf Lite,Network & data,no,The Voice,30th October 2026,8x7 full colour,5323.0,,yes,2026-10 slide 15
+2026-10,5,Mascom,Mascom,MyZaka,Mobile money,no,Business Weekly,30th October 2026,20x7 full colour,8665.0,,yes,2026-10 slide 15
+2026-10,1,BTC,BTC,Own your Mark,Brand platform,no,The Patriot,4th October 2026,10x11 full colour,5520.0,,yes,2026-10 slide 25
+2026-10,1,BTC,BTC,Own your Mark,Brand platform,no,The Patriot,9th October 2026,20x7 full colour,8665.0,,yes,2026-10 slide 25
+2026-10,2,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,16th October 2026,28x5 full colour,10470.0,,yes,2026-10 slide 26
+2026-10,2,BTC,BTC,Own Your Mark,Brand platform,no,The Patriot,11th October 2026,10x11 full colour,5520.0,,yes,2026-10 slide 26
+2026-10,2,BTC,BTC,Own Your Mark,Brand platform,no,Mmegi,16th October 2026,28x5 full colour,10470.0,duplicate_row,no,2026-10 slide 26
+2026-10,3,BTC,BTC,Marathon Registration,Sponsorship & events,no,Business Weekly,23rd October 2026,20x7 full colour,8665.0,,yes,2026-10 slide 27
+2026-10,3,BTC,Mascom,New Mascom,Rebrand,no,The Voice,23rd October 2026,8x7 full colour,5323.0,misfiled_brand,yes,2026-10 slide 27
+2026-10,3,BTC,BTC,Live Social,Sponsorship & events,no,Weekend Post,24th October 2026,40x7 full colour,9500.0,,yes,2026-10 slide 27
+2026-10,3,BTC,BTC,Smega & Win,Mobile money,no,The Patriot,25th October 2026,10x11 full colour,5520.0,,yes,2026-10 slide 27
+2026-10,4,BTC,BTC,Live Social,Sponsorship & events,no,Business Weekly,30th October 2026,20x7 full colour,8665.0,,yes,2026-10 slide 28
+2026-10,4,BTC,BTC,Smega & Win,Mobile money,no,The Voice,30th October 2026,28x5 full colour,9355.0,,yes,2026-10 slide 28
+2026-10,4,BTC,BTC,Smega & Win,Mobile money,no,Weekend Post,31st October 2026,40x7 full colour,16260.0,,yes,2026-10 slide 28

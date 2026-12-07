@@ -14,9 +14,9 @@ const TABS: { id: TabId; label: string }[] = [
 ];
 
 const BRAND_GROUPS = ['Brand platform', 'Rebrand'];
-const NON_PRODUCT = ['Brand platform', 'Rebrand', 'Corporate notice', 'Compliance', 'Community / CSR', 'Excluded (vacancy)'];
-const PR_GROUPS = ['Community / CSR', 'Corporate notice', 'Compliance'];
-const isDigital = (r: BasisRow) => ['Mobile money', 'Data & connectivity'].includes(r.product_group) || /\b(app|esim|softphone|live social)\b/i.test(r.product_clean);
+const NON_PRODUCT = ['Brand platform', 'Rebrand', 'Corporate notice', 'Compliance', 'Community / CSR', 'Sponsorship & events', 'Excluded (vacancy)', 'Excluded (tender notice)'];
+const PR_GROUPS = ['Community / CSR', 'Corporate notice', 'Compliance', 'Sponsorship & events'];
+const isDigital = (r: BasisRow) => ['Mobile money', 'Network & data', 'Super-app (MaxIt)'].includes(r.product_group) || /\b(app|esim|softphone|live social)\b/i.test(r.product_clean);
 
 function Question({ q, children }: { q: string; children?: ReactNode }) {
   return (
@@ -51,15 +51,15 @@ export function Managers() {
         {tab === 'brand' && (
           <>
             <Question q="Is Orange visible in print against Mascom and BTC, and how are they positioning their brands?">
-              Orange has no brand presence in paid print over the period. Mascom has moved to a full rebrand in October; BTC runs &ldquo;Own Your Mark&rdquo; almost every week.
+              Orange ran a steady brand and product programme until June 2026 and has had no print presence since July. Mascom moved to a full rebrand in October 2026; BTC runs &ldquo;Own Your Mark&rdquo; most weeks.
             </Question>
             <div className="grid gap-6 lg:grid-cols-2">
-              <ShareStack />
+              <ShareStack annotations={[{ month: '2026-07', label: 'Orange exits print' }, { month: '2026-10', label: 'Mascom rebrand' }]} />
               <BrandSplitBar title="Brand-building spend by campaign" rows={scopedRows} dimension="product_clean" dimensionLabel="Campaign" filter={(r) => BRAND_GROUPS.includes(r.product_group)} />
             </div>
             <div className="mt-6"><CampaignTimeline rows={scopedRows} title="Brand campaigns over time" filter={(r) => BRAND_GROUPS.includes(r.product_group)} /></div>
             <Actions items={[
-              'Confirm whether Orange ran any print the monitoring missed, and record the answer on the scorecard.',
+              'Confirm why Orange stopped print in July 2026 and whether the monitoring missed any bookings; record the answer on the scorecard.',
               'Write a short positioning note on the new Mascom: what changed, what stayed, and where Orange is clearly different.',
               'Decide whether Orange needs a brand presence in the business titles where Own Your Mark and the Mascom rebrand both ran.',
             ]} />
@@ -68,16 +68,17 @@ export function Managers() {
         {tab === 'product' && (
           <>
             <Question q="Which competitor products are pushed hardest, and does Orange have a matching answer in market?">
-              Mascom concentrates on MyZaka, the MySurf range and business services. BTC product spend is smaller and spread across promotions and devices.
+              Mascom concentrates on MyZaka, the MySurf range and business services. BTC mixes home internet, data bundles and a May 2026 business push. Until June, Orange led with Orange 5G, MaxIt and Roaming.
             </Question>
             <div className="grid gap-6 lg:grid-cols-2">
               <BrandSplitBar title="Product and offer spend" rows={scopedRows} dimension="product_clean" dimensionLabel="Product" filter={(r) => !NON_PRODUCT.includes(r.product_group)} />
               <div className="space-y-6">
+                <GroupByMonth rows={scopedRows} brand="Orange" />
                 <GroupByMonth rows={scopedRows} brand="Mascom" />
                 <GroupByMonth rows={scopedRows} brand="BTC" />
               </div>
             </div>
-            <AssumptionTag>&ldquo;Product and offer&rdquo; excludes brand platform, rebrand, corporate notices, compliance and community items. The split is an analyst grouping.</AssumptionTag>
+            <AssumptionTag>&ldquo;Product and offer&rdquo; excludes brand platform, rebrand, sponsorship, corporate notices, compliance, community and excluded items. The split is an analyst grouping.</AssumptionTag>
             <Actions items={[
               'For each of MyZaka, MySurf and Mascom Softphone, write a one-page counter: the claim, the Orange offer, the proof point and the channel.',
               'Track how often each competitor product appears per month; treat three or more consecutive weeks as a sustained push that needs a response.',
@@ -94,7 +95,7 @@ export function Managers() {
               <BrandSplitBar title="Print spend on digital services" rows={scopedRows} dimension="product_clean" dimensionLabel="Service" filter={isDigital} />
               <CampaignTimeline rows={scopedRows} title="Digital-service campaigns over time" filter={isDigital} />
             </div>
-            <AssumptionTag>&ldquo;Digital services&rdquo; covers the Mobile money and Data &amp; connectivity groups plus apps, eSIM, Softphone and Live Social. This is an analyst classification.</AssumptionTag>
+            <AssumptionTag>&ldquo;Digital services&rdquo; covers the Mobile money, Network &amp; data and Super-app (MaxIt) groups plus apps, eSIM, Softphone and Live Social. This is an analyst classification.</AssumptionTag>
             <Actions items={[
               'Set up search and social monitoring for MyZaka, MySurf and BTC eSIM so print pushes can be matched to online activity.',
               'Prepare always-on search ads for Orange Money and data bundles to catch demand created by competitor print.',
@@ -105,11 +106,11 @@ export function Managers() {
         {tab === 'pr' && (
           <>
             <Question q="What corporate and community stories are competitors telling, and when?">
-              BTC uses print for statutory notices and its AGM. Mascom uses it for community walks, KYC compliance and the Masika le Ditsala programme.
+              BTC uses print for statutory notices, its AGM and its financial results. Mascom uses it for community walks, KYC compliance and Masika le Ditsala. Orange used it for sponsorships such as the FA Cup and the Phikwe Marathon.
             </Question>
             <div className="grid gap-6 lg:grid-cols-2">
-              <BrandSplitBar title="Corporate, community and compliance spend" rows={scopedRows} dimension="product_clean" dimensionLabel="Item" filter={(r) => PR_GROUPS.includes(r.product_group)} />
-              <CampaignTimeline rows={scopedRows} title="Corporate and community items over time" filter={(r) => PR_GROUPS.includes(r.product_group)} />
+              <BrandSplitBar title="Corporate, community, sponsorship and compliance spend" rows={scopedRows} dimension="product_clean" dimensionLabel="Item" filter={(r) => PR_GROUPS.includes(r.product_group)} />
+              <CampaignTimeline rows={scopedRows} title="Corporate, community and sponsorship items over time" filter={(r) => PR_GROUPS.includes(r.product_group)} />
             </div>
             <AssumptionTag>These are paid placements only. Earned coverage and sentiment are not in this dataset.</AssumptionTag>
             <Actions items={[

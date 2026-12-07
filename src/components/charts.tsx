@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, Legend, ReferenceArea, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from 'recharts';
 import type { BasisRow } from '../data/bases';
 import { groupSum, isBrand } from '../data/bases';
 import { BRANDS, type Brand } from '../data/types';
 import { useData } from '../state/DataContext';
 import { BRAND_COLOR } from '../lib/colors';
-import { fmtDate, fmtMonth, fmtP, fmtPk } from '../lib/format';
+import { fmtDate, fmtMonth, fmtMonthShort, fmtP, fmtPk } from '../lib/format';
+import { HatchDefs, statusAreas, monthAxisProps } from './timeAxis';
+import { NO_REPORT } from '../data/types';
 import type { Column } from '../lib/export';
 import { ChartCard } from './ChartCard';
 import { ChartTooltip } from './ChartTooltip';
@@ -25,8 +27,12 @@ function brandsInScope(rows: BasisRow[], focus: Brand | 'all'): Brand[] {
 
 /** Horizontal grouped bars: one category per row, one bar per brand. */
 export function BrandSplitBar({
-  title, subtitle, rows, dimension, dimensionLabel, filter, withMonthPicker = true, footnote,
+  title, subtitle, rows, dimension, dimensionLabel, filter, withMonthPicker = true, footnote, sourceMonths, limit, forceCategories,
 }: {
+  sourceMonths?: string[];
+  limit?: number;
+  /** Categories to show even at zero, e.g. a publication a brand never used. */
+  forceCategories?: string[];
   title: string;
   subtitle?: React.ReactNode;
   rows: BasisRow[];
@@ -36,13 +42,13 @@ export function BrandSplitBar({
   withMonthPicker?: boolean;
   footnote?: React.ReactNode;
 }) {
-  const { selMonths, brand } = useData();
+  const { selMonths, selReported, brand } = useData();
   const [month, setMonth] = useState<string>('all');
   const note = useBreakdownNote();
   const activeMonth = month !== 'all' && selMonths.includes(month) ? month : 'all';
   const scoped = rows.filter((r) => (activeMonth === 'all' || r.month === activeMonth) && (!filter || filter(r)));
   const brands = brandsInScope(scoped, brand);
-  const keys = [...new Set(scoped.map((r) => r[dimension]))];
+  const keys = [...new Set([...scoped.map((r) => r[dimension]), ...(forceCategories ?? [])])];
   const data = keys
     .map((k) => {
       const o: Record<string, string | number> = { name: k };
@@ -55,8 +61,9 @@ export function BrandSplitBar({
       o.total = Math.round(total * 100) / 100;
       return o;
     })
-    .filter((o) => (o.total as number) > 0)
-    .sort((a, b) => (b.total as number) - (a.total as number));
+    .filter((o) => (o.total as number) > 0 || forceCategories?.includes(o.name as string))
+    .sort((a, b) => (b.total as number) - (a.total as number))
+    .slice(0, limit ?? Infinity);
 
   type Row = (typeof data)[number];
   const columns: Column<Row>[] = [
@@ -64,7 +71,7 @@ export function BrandSplitBar({
     ...brands.map((b) => ({ key: b, label: b, align: 'right' as const, format: (v: unknown) => fmtP(v as number, 2) })),
     { key: 'total', label: 'Total', align: 'right', format: (v) => fmtP(v as number, 2) },
   ];
-  const months = activeMonth === 'all' ? selMonths : [activeMonth];
+  const months = activeMonth === 'all' ? sourceMonths ?? selMonths : [activeMonth];
 
   return (
     <ChartCard
@@ -80,7 +87,7 @@ export function BrandSplitBar({
           <span className="sr-only">Month for {title}</span>
           <select className="rounded-md border border-neutral-300 px-2 py-1 text-xs" value={activeMonth} onChange={(e) => setMonth(e.target.value)}>
             <option value="all">All selected months</option>
-            {selMonths.map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
+            {selReported.filter((m) => !sourceMonths || sourceMonths.includes(m)).map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
           </select>
         </label>
       ) : undefined}
@@ -105,20 +112,22 @@ export function BrandSplitBar({
 
 /** Stacked spend by product group per month for one brand. */
 export function GroupByMonth({ rows, brand }: { rows: BasisRow[]; brand: Brand }) {
-  const { selMonths } = useData();
+  const { selMonths, reported, status } = useData();
   const note = useBreakdownNote();
   const r = rows.filter((x) => x.brand === brand);
   const groups = [...groupSum(r, (x) => x.product_group).entries()].sort((a, b) => b[1] - a[1]).map(([g]) => g);
   const data = selMonths.map((m) => {
-    const o: Record<string, string | number> = { month: m, label: fmtMonth(m) };
-    for (const g of groups) o[g] = Math.round(r.filter((x) => x.month === m && x.product_group === g).reduce((s, x) => s + x.cost, 0) * 100) / 100;
+    const o: Record<string, string | number | null> = { month: m, label: fmtMonthShort(m) };
+    for (const g of groups) o[g] = reported.has(m) ? Math.round(r.filter((x) => x.month === m && x.product_group === g).reduce((s, x) => s + x.cost, 0) * 100) / 100 : null;
+    o.note = reported.has(m) ? '' : NO_REPORT;
     return o;
   });
   // Greys for competitors; Orange gets the accent ramp only for its own data.
-  const ramp = brand === 'Orange' ? ['#FF7900', '#B35500', '#FFB066', '#7A3A00', '#FFD3A8'] : ['#1F1F1F', '#555555', '#8A8A8A', '#B5B5B5', '#D9D9D9', '#3D3D3D', '#707070', '#A0A0A0'];
+  const ramp = brand === 'Orange' ? ['#FF7900', '#B35500', '#FFB066', '#7A3A00', '#FFD3A8', '#E06A00', '#5C2B00', '#FFC285'] : ['#1F1F1F', '#555555', '#8A8A8A', '#B5B5B5', '#D9D9D9', '#3D3D3D', '#707070', '#A0A0A0'];
   const columns: Column<(typeof data)[number]>[] = [
     { key: 'month', label: 'Month', format: (v) => fmtMonth(String(v)) },
-    ...groups.map((g) => ({ key: g, label: g, align: 'right' as const, format: (v: unknown) => fmtP(v as number, 2) })),
+    ...groups.map((g) => ({ key: g, label: g, align: 'right' as const, format: (v: unknown) => fmtP(v as number | null, 2) })),
+    { key: 'note', label: 'Note' },
   ];
   return (
     <ChartCard
@@ -133,11 +142,13 @@ export function GroupByMonth({ rows, brand }: { rows: BasisRow[]; brand: Brand }
       {groups.length ? (
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
+            <HatchDefs />
             <CartesianGrid vertical={false} stroke="#EAEAEA" />
-            <XAxis dataKey="label" tick={axis} axisLine={false} tickLine={false} />
+            <XAxis dataKey="label" axisLine={false} tickLine={false} {...monthAxisProps(data.length)} />
             <YAxis tickFormatter={fmtPk} tick={axis} axisLine={false} tickLine={false} width={56} />
             <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(0,0,0,0.04)' }} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
+            {statusAreas(selMonths, (m) => status(m, 'adjusted'))}
             {groups.map((g, i) => <Bar key={g} dataKey={g} stackId="s" fill={ramp[i % ramp.length]} stroke="#fff" strokeWidth={1} isAnimationActive={false} />)}
           </BarChart>
         </ResponsiveContainer>
@@ -150,9 +161,11 @@ export function GroupByMonth({ rows, brand }: { rows: BasisRow[]; brand: Brand }
 
 /** Campaign timeline: one row per product, one dot per placement. */
 export function CampaignTimeline({ rows, title = 'Campaign timeline', filter, subtitle }: { rows: BasisRow[]; title?: string; filter?: (r: BasisRow) => boolean; subtitle?: React.ReactNode }) {
-  const { brand } = useData();
+  const { brand, selMonths, reported } = useData();
   const note = useBreakdownNote();
-  const scoped = rows.filter((r) => r.date && isBrand(r.brand) && (brand === 'all' || r.brand === brand) && (!filter || filter(r)));
+  const [group, setGroup] = useState('all');
+  const groupsAvail = [...new Set(rows.filter((r) => !filter || filter(r)).map((r) => r.product_group))].sort();
+  const scoped = rows.filter((r) => r.date && isBrand(r.brand) && (brand === 'all' || r.brand === brand) && (!filter || filter(r)) && (group === 'all' || r.product_group === group));
   const products = useMemo(() => {
     const first = new Map<string, string>();
     for (const r of scoped) {
@@ -180,9 +193,34 @@ export function CampaignTimeline({ rows, title = 'Campaign timeline', filter, su
     { key: 'cost', label: 'Rate card', align: 'right', format: (v) => fmtP(v as number, 2) },
   ];
   const xs = points.map((p) => p.x);
+  const gaps = selMonths.filter((m) => !reported.has(m)).map((m) => {
+    const [y, mo] = m.split('-').map(Number);
+    return { m, x1: Date.UTC(y, mo - 1, 1), x2: Date.UTC(y, mo, 1) - 1 };
+  });
+  const xMin = Math.min(...xs, ...gaps.map((g) => g.x1)) - 86400000 * 2;
+  const xMax = Math.max(...xs, ...gaps.map((g) => g.x2)) + 86400000 * 2;
+  const monthTicks: number[] = [];
+  if (Number.isFinite(xMin) && Number.isFinite(xMax)) {
+    const d0 = new Date(xMin);
+    for (let y = d0.getUTCFullYear(), mo = d0.getUTCMonth() + 1; ; mo++) {
+      if (mo > 11) { mo = 0; y++; }
+      const t = Date.UTC(y, mo, 1);
+      if (t > xMax) break;
+      monthTicks.push(t);
+    }
+  }
   return (
     <ChartCard
       title={title}
+      actions={groupsAvail.length > 1 ? (
+        <label className="text-xs text-neutral-700">
+          <span className="sr-only">Product group for {title}</span>
+          <select className="rounded-md border border-neutral-300 px-2 py-1 text-xs" value={group} onChange={(e) => setGroup(e.target.value)}>
+            <option value="all">All groups</option>
+            {groupsAvail.map((g) => <option key={g} value={g}>{g}</option>)}
+          </select>
+        </label>
+      ) : undefined}
       subtitle={subtitle ?? 'Each dot is one placement, sized by rate-card value. Rows are ordered by first appearance.'}
       ariaSummary={`Timeline of ${products.length} campaigns and ${points.length} placements.`}
       data={[...points].sort((a, b) => a.x - b.x)}
@@ -190,11 +228,13 @@ export function CampaignTimeline({ rows, title = 'Campaign timeline', filter, su
       source={{ note: note ? `${note}; dates use the report month where date_raw has a typo` : 'dates use the report month where date_raw has a typo' }}
     >
       {points.length ? (
-        <ResponsiveContainer width="100%" height={products.length * 24 + 70}>
+        <ResponsiveContainer width="100%" height={products.length * 20 + 80}>
           <ScatterChart margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
+            <HatchDefs />
             <CartesianGrid stroke="#F0F0F0" />
-            <XAxis type="number" dataKey="x" domain={[Math.min(...xs) - 86400000 * 2, Math.max(...xs) + 86400000 * 2]} tickFormatter={(v) => fmtDate(new Date(v).toISOString().slice(0, 10)).replace(/ \d{4}$/, '')} tick={axis} scale="time" />
-            <YAxis type="number" dataKey="y" domain={[-0.5, products.length - 0.5]} ticks={products.map((_, i) => i)} tickFormatter={(i) => products[i] ?? ''} width={230} tick={{ ...axis, fontSize: 11 }} reversed interval={0} />
+            {gaps.map((g) => <ReferenceArea key={g.m} x1={g.x1} x2={g.x2} fill="url(#obmi-hatch)" fillOpacity={1} ifOverflow="extendDomain" label={{ value: NO_REPORT, position: 'insideTop', fill: '#444', fontSize: 10, angle: -90, dy: 60 }} />)}
+            <XAxis type="number" dataKey="x" domain={[xMin, xMax]} ticks={monthTicks} tickFormatter={(v) => fmtMonthShort(new Date(v).toISOString().slice(0, 7))} tick={{ ...axis, fontSize: 11 }} scale="time" interval={0} />
+            <YAxis type="number" dataKey="y" domain={[-0.5, products.length - 0.5]} ticks={products.map((_, i) => i)} tickFormatter={(i) => products[i] ?? ''} width={230} tick={{ ...axis, fontSize: 10 }} reversed interval={0} />
             <ZAxis type="number" dataKey="z" range={[30, 220]} />
             <Tooltip
               cursor={false}
@@ -223,7 +263,7 @@ export function CampaignTimeline({ rows, title = 'Campaign timeline', filter, su
 
 /** Sortable, searchable placements table with filters. */
 export function PlacementsTable({ rows }: { rows: BasisRow[] }) {
-  const { selMonths, brand: focus } = useData();
+  const { selReported, brand: focus } = useData();
   const [month, setMonth] = useState('all');
   const [brand, setBrand] = useState<string>('all');
   const [group, setGroup] = useState('all');
@@ -243,6 +283,7 @@ export function PlacementsTable({ rows }: { rows: BasisRow[] }) {
     { key: 'size', label: 'Size' },
     { key: 'cost', label: 'Rate card', align: 'right', format: (v) => fmtP(v as number, 2) },
     { key: 'quality_flag', label: 'Flag', format: (v) => (v ? String(v).replace(/_/g, ' ') : '') },
+    { key: 'source', label: 'Source' },
   ];
   return (
     <div className="rounded-lg border border-neutral-200 p-5 sm:p-6">
@@ -257,7 +298,7 @@ export function PlacementsTable({ rows }: { rows: BasisRow[] }) {
         <label className="flex flex-col gap-1 text-xs font-medium text-neutral-700">Month
           <select className={sel} value={month} onChange={(e) => setMonth(e.target.value)}>
             <option value="all">All selected</option>
-            {selMonths.map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
+            {selReported.map((m) => <option key={m} value={m}>{fmtMonth(m)}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-medium text-neutral-700">Brand

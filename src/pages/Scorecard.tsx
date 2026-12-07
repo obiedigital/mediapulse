@@ -1,7 +1,7 @@
 import { useData } from '../state/DataContext';
 import { cumulative } from '../data/insights';
 import { BASIS_LABEL } from '../data/types';
-import { fmtPct } from '../lib/format';
+import { fmtMonth, fmtPct } from '../lib/format';
 import { AssumptionTag, Card, PageHeader, RagDot, SourceNote, type Rag } from '../components/ui';
 
 interface Kpi {
@@ -16,8 +16,10 @@ interface Kpi {
 }
 
 export function Scorecard() {
-  const { rows, chartTotals, selMonths, basis } = useData();
-  const orangeShare = cumulative(rows, basis, chartTotals, selMonths).share('Orange');
+  const { rows, chartTotals, selMonths, selReported, basis, reported } = useData();
+  const orangeShare = cumulative(rows, basis, chartTotals, selMonths, reported).share('Orange');
+  const lastM = [...selReported].reverse().find((m) => cumulative(rows, basis, chartTotals, [m], reported).monthsCounted) ?? selReported[selReported.length - 1];
+  const lastShare = cumulative(rows, basis, chartTotals, [lastM], reported).share('Orange');
 
   const kpis: Kpi[] = [
     {
@@ -27,8 +29,8 @@ export function Scorecard() {
       source: 'Media monitoring agency across all paid channels, at actual spend where available.',
       target: 'To be set by the Director of Marketing & Product.',
       status: 'red',
-      value: `${fmtPct(orangeShare)} (print, paid only)`,
-      note: `Red from current data: Orange holds ${fmtPct(orangeShare)} of print, paid spend on the ${BASIS_LABEL[basis]} basis. Print is one channel, so this is a partial reading.`,
+      value: `${fmtPct(lastShare)} (print, paid only)`,
+      note: `Red from current data: Orange holds ${fmtPct(lastShare)} of print, paid spend in ${fmtMonth(lastM)} and ${fmtPct(orangeShare)} over the selected range (${BASIS_LABEL[basis]} basis). Print is one channel, so this is a partial reading.`,
     },
     {
       name: 'Earned share of voice',
@@ -119,7 +121,7 @@ export function Scorecard() {
           </article>
         ))}
       </div>
-      <AssumptionTag>Definitions, chart types and data sources are proposals. Targets are not set; the share of voice Red rating applies the rule against any plausible target, since Orange is at or near zero.</AssumptionTag>
+      <AssumptionTag>Definitions, chart types and data sources are proposals. Targets are not set; the share of voice Red rating applies the rule against any plausible target, since Orange has been at zero since July 2026.</AssumptionTag>
       <SourceNote note="share of voice tile only; other tiles have no data" />
     </>
   );
