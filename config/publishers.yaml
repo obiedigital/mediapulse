@@ -1,0 +1,111 @@
+# adscan publisher register.
+# page_mm and columns describe the printed page; margins_mm is the unprinted border.
+# rate_card maps a module name to a price in BWP. Leave it empty unless you hold the
+# publisher's current rate card: adscan never estimates a price.
+# Module names: full page, half page, quarter page, eighth page, strip, front-page solus, below eighth
+#
+# fetch: optional per-publisher URL fetcher, off by default. It runs only when
+#   config/adscan.yaml has fetcher.enabled: true AND this publisher has permitted: true,
+#   and only downloads the single URL built from url_template for a given issue date.
+
+publishers:
+  - name: The Botswana Gazette
+    aliases: ["Botswana Gazette", "The Gazette", "Gazette"]
+    publisher_entity: The Botswana Gazette
+    frequency: weekly (Wednesday)
+    page_mm: [280, 405]          # measured from the 2026 e-edition PDFs
+    margins_mm: [10, 12, 10, 12] # left, top, right, bottom. Left/right measured; top/bottom assumed
+    columns: 5                   # measured on news pages: ~47.6 mm columns, ~5.3 mm gutters
+    gutter_mm: 5.3
+    rate_card: {}
+    fetch:
+      permitted: false
+      url_template: null         # e.g. https://publisher.example/epaper/{date:%Y-%m-%d}.pdf
+
+  - name: Mmegi
+    aliases: ["Mmegi"]
+    publisher_entity: Mmegi
+    frequency: daily (weekdays)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: Sunday Standard
+    aliases: ["Sunday Standard"]
+    publisher_entity: Sunday Standard
+    frequency: weekly (Sunday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: Business Weekly
+    aliases: ["Business Weekly", "Business Weekly & Review"]
+    publisher_entity: Business Weekly
+    frequency: weekly
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: The Voice
+    aliases: ["The Voice"]
+    publisher_entity: The Voice
+    frequency: weekly (Friday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: Weekend Post
+    aliases: ["Weekend Post"]
+    publisher_entity: Weekend Post
+    frequency: weekly (Saturday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: The Patriot on Sunday
+    aliases: ["The Patriot", "Patriot on Sunday"]
+    publisher_entity: The Patriot on Sunday
+    frequency: weekly (Sunday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: The Midweek Sun
+    aliases: ["Midweek Sun", "The Midweek Sun"]
+    publisher_entity: The Midweek Sun
+    frequency: weekly (Wednesday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}
+
+  - name: The Monitor
+    aliases: ["The Monitor"]
+    publisher_entity: Mmegi (The Monitor)
+    frequency: weekly (Monday)
+    page_mm: null
+    margins_mm: null
+    columns: null
+    gutter_mm: null
+    rate_card: {}
+    fetch: {permitted: false, url_template: null}

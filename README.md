@@ -96,3 +96,7 @@ src/lib/                 formatting (P with separators), colours, CSV/PNG export
 src/components/          layout, chart card, table, shared charts, upload
 src/pages/               one file per page
 ```
+
+## adscan (local extraction tool)
+
+`adscan/` is a separate Python tool that reads newspaper PDF editions on your own machine and extracts ads and telco editorial mentions with the Claude API, for loading into this platform. It keeps its key in `.env` and its output in `data/scraped/` (both git-ignored). See [adscan/README.md](adscan/README.md).
