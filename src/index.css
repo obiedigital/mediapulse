@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-orange: #FF7900;
+  --color-orange-dark: #B35500; /* text-safe orange on white (AA, 4.9:1) */
+  --color-ink: #111111;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-sans); }
+
+:focus-visible { outline: 3px solid #FF7900; outline-offset: 2px; border-radius: 2px; }
+
+.recharts-wrapper:focus, .recharts-surface:focus { outline: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media print {
+  [data-no-print="true"] { display: none !important; }
+}
+
+/* Legend labels always in dark grey for AA contrast; the swatch carries the colour. */
+.recharts-legend-item-text { color: #333333 !important; }
+
+/* Main receives programmatic focus on page change for screen readers; no visible ring needed. */
+#main:focus, #main:focus-visible { outline: none; }
