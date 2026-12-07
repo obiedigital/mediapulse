@@ -80,7 +80,7 @@ export function DataTable<T>({ rows, columns, caption, searchable, initialSort, 
               <tr key={rowKey ? rowKey(r, i) : i} className="border-b border-neutral-100 last:border-0 hover:bg-neutral-50">
                 {columns.map((c, ci) => (
                   <td key={c.key} className={`px-3 py-1.5 ${ci === 0 ? "whitespace-nowrap " : ""}${c.align === 'right' ? 'text-right tabular' : 'text-left'}`}>
-                    {c.format ? c.format(r[c.key], r) : String(r[c.key] ?? '')}
+                    {c.render ? c.render(r) : c.format ? c.format(r[c.key], r) : String(r[c.key] ?? '')}
                   </td>
                 ))}
               </tr>

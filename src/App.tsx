@@ -12,11 +12,13 @@ import { Learn } from './pages/Learn';
 import { History } from './pages/History';
 import { OrangePortfolio } from './pages/OrangePortfolio';
 import { NAV } from './components/Layout';
+import { AdGallery } from './pages/AdGallery';
 
 const PAGES = {
   summary: ExecutiveSummary,
   history: History,
   orange: OrangePortfolio,
+  ads: AdGallery,
   market: MarketShare,
   competitors: Competitors,
   trends: Trends,

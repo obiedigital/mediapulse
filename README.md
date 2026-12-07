@@ -25,6 +25,7 @@ npm run preview    # serve dist/ locally
 | Market share | 100% stacked share by month; spend shown as a point with a tables-to-charts range; month-on-month table |
 | Competitors | Product group by brand and month; spend by publication; campaign timeline; filterable placements table |
 | Orange portfolio | Orange's own spend from October 2025 to June 2026, by product group, campaign and publication |
+| Ads placed | The 67 press ads pictured on the July to October 2026 reports' "Print Overview" slides, each with its captioned insertions linked to placement rows; full-size view; placements with no pictured ad. Placement tables carry a "View" link to the ad |
 | Trends and causes | One card per movement, with evidence on all three bases, likely cause and a confidence badge |
 | Data quality | Reconciliation, known issues, the judgement-call toggles, every flagged row, the product group editor, and the upload for a new month |
 | Manager views | Brand, Product, Digital and PR tabs, each with a standing question, charts and actions |
@@ -37,7 +38,7 @@ Global filters (month range, brand focus, basis, and the two treatment toggles) 
 
 - `data/orange_media_placements_oct2025_oct2026.csv`: 442 placements, the single source for every row-based figure.
 - `data/orange_media_monthly_summary_oct2025_oct2026.csv`: one row per month and brand. Supplies `report_headline_chart_bwp` for the Charts basis and `chart_valid`. The tests also check that the placements reproduce its table and adjusted columns.
-- The four July to October 2026 decks are kept for spot-checking only. The seven PDF reports (October 2025 to June 2026) were not in this upload and are not in the repo.
+- The four July to October 2026 decks are the source of the ad pictures. `python3 scripts/extract_ads.py` (needs `python-pptx` and `Pillow`) writes `public/ads/*.jpg` and `src/data/ads.json`; rerun it when a new deck is added to its `DECKS` list. Pictures are linked to placements by brand, month, publication and captioned date. Earlier months have no pictures because they came as PDFs. The seven PDF reports (October 2025 to June 2026) were not in this upload and are not in the repo.
 
 ## The three bases
 

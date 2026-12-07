@@ -5,6 +5,8 @@ export interface Column<T> {
   label: string;
   format?: (v: T[keyof T], row: T) => string;
   align?: 'left' | 'right';
+  /** On-screen cell content; CSV export still uses format or the raw value. */
+  render?: (row: T) => import('react').ReactNode;
 }
 
 function csvCell(v: unknown): string {

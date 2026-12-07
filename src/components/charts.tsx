@@ -4,6 +4,8 @@ import type { BasisRow } from '../data/bases';
 import { groupSum, isBrand } from '../data/bases';
 import { BRANDS, type Brand } from '../data/types';
 import { useData } from '../state/DataContext';
+import { hrefFor } from '../state/url';
+import { ADS, creativesByPlacement, matchAds } from '../data/ads';
 import { BRAND_COLOR } from '../lib/colors';
 import { fmtDate, fmtMonth, fmtMonthShort, fmtP, fmtPk } from '../lib/format';
 import { HatchDefs, statusAreas, monthAxisProps } from './timeAxis';
@@ -263,7 +265,8 @@ export function CampaignTimeline({ rows, title = 'Campaign timeline', filter, su
 
 /** Sortable, searchable placements table with filters. */
 export function PlacementsTable({ rows }: { rows: BasisRow[] }) {
-  const { selReported, brand: focus } = useData();
+  const { selReported, brand: focus, rawRows, url } = useData();
+  const adFor = useMemo(() => creativesByPlacement(matchAds(ADS, rawRows)), [rawRows]);
   const [month, setMonth] = useState('all');
   const [brand, setBrand] = useState<string>('all');
   const [group, setGroup] = useState('all');
@@ -284,6 +287,13 @@ export function PlacementsTable({ rows }: { rows: BasisRow[] }) {
     { key: 'cost', label: 'Rate card', align: 'right', format: (v) => fmtP(v as number, 2) },
     { key: 'quality_flag', label: 'Flag', format: (v) => (v ? String(v).replace(/_/g, ' ') : '') },
     { key: 'source', label: 'Source' },
+    {
+      key: 'id', label: 'Ad', format: (_v, r) => (adFor.has(r.id) ? 'View' : ''),
+      render: (r) => {
+        const ids = adFor.get(r.id);
+        return ids ? <a className="font-medium text-orange-dark underline" href={hrefFor(url, { page: 'ads', tab: ids[0] })} aria-label={`View ad for ${r.product_clean}, ${r.publication}, ${r.date_raw}`}>View</a> : '';
+      },
+    },
   ];
   return (
     <div className="rounded-lg border border-neutral-200 p-5 sm:p-6">

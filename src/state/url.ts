@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import { BASES, BRANDS, type Basis, type Brand } from '../data/types';
 
-export const PAGES = ['summary', 'history', 'market', 'competitors', 'orange', 'trends', 'quality', 'managers', 'scorecard', 'learn'] as const;
+export const PAGES = ['summary', 'history', 'market', 'competitors', 'orange', 'ads', 'trends', 'quality', 'managers', 'scorecard', 'learn'] as const;
 export type Page = (typeof PAGES)[number];
 
 export interface UrlState {

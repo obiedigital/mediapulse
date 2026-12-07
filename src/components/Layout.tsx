@@ -10,6 +10,7 @@ export const NAV: { id: Page; label: string }[] = [
   { id: 'market', label: 'Market share' },
   { id: 'competitors', label: 'Competitors' },
   { id: 'orange', label: 'Orange portfolio' },
+  { id: 'ads', label: 'Ads placed' },
   { id: 'trends', label: 'Trends and causes' },
   { id: 'quality', label: 'Data quality' },
   { id: 'managers', label: 'Manager views' },
